@@ -1,0 +1,60 @@
+name: pages
+
+# Rebuilds the Practical Magic hub at https://magia-practica.github.io/ from the
+# org's public repos that have a GitHub Pages site, and deploys it.
+#
+# - daily, so a new app shows up within a day with no edits here;
+# - on push to main, for template or script changes;
+# - on demand (Actions tab, or `gh workflow run pages.yml`);
+# - when an app repo sends `repository_dispatch` with type `app-updated`.
+#
+# If discovery fails or finds no apps the build step fails and nothing deploys,
+# so the last good site stays live.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [app-updated]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      # GitHub disables scheduled workflows after 60 days without repo activity.
+      # Re-enabling on every run keeps the daily rebuild alive; fail loudly if it can't.
+      - name: Keep the schedule alive
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/pages.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
