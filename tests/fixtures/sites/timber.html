@@ -7,6 +7,9 @@
 <meta name="description" content="Timber is a macOS menu bar timer. Type the minutes, press Return, and a band of color across the menu bar shrinks as the time runs out. Your first 10 timers are free.">
 <meta property="og:title" content="Timber: a countdown that lives in your menu bar">
 <meta property="og:description" content="Type the minutes, press Return, and a band of color across the menu bar shrinks as the time runs out.">
+<meta property="og:image" content="https://magia-practica.github.io/timber/icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -105,3 +108,144 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
 </head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <div class="brand" aria-hidden="true">
+        <svg viewBox="0 0 26 26"><rect x="1.5" y="8" width="23" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1.5" y="8" width="14" height="10" rx="3" fill="currentColor"/></svg>
+        Timber for macOS
+      </div>
+      <h1>A countdown that lives in your menu bar.</h1>
+      <p class="lede">Type the minutes, press Return, and a band of color stretches across the top of your screen. It shrinks as the time runs out, so you always know how much is left without looking for a clock.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Download free</a>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_iKAe0uY5GD9KwBtzU5ueWkV8EUSjUV5ztKQjt1Wmn1Y">Buy a license</a>
+      </div>
+      <p class="small">Your first 10 timers are free, any length. Requires macOS 14 Sonoma or later.</p>
+      <nav class="scroll" aria-label="On this page">
+        <a href="#how">How it works</a><a href="#install">Install</a><a href="#price">Price</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a>
+      </nav>
+    </div>
+    <figure class="stage" aria-label="Animation: a timer is started from the menu bar, a blue band across the menu bar shrinks from right to left, and a notification says the timer is complete.">
+      <div class="mb" aria-hidden="true">
+        <div class="tint"></div>
+        <span class="apple">●</span><span class="bold">Notes</span>
+        <span class="menus">File</span><span class="menus">Edit</span><span class="menus">View</span>
+        <span class="right">
+          <span class="time"><svg viewBox="0 0 16 16"><circle cx="8" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 6v3.2l2 1.3M6.5 2h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>25:00</span>
+          <span class="clock">Tue 9:41</span>
+        </span>
+      </div>
+      <div class="pop" aria-hidden="true">
+        <label>Minutes</label>
+        <div class="field">25<kbd>↩ Start</kbd></div>
+        <div class="sw"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="note" aria-hidden="true">
+        <div class="ic"><svg viewBox="0 0 16 16"><circle cx="8" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 6v3.2l2 1.3M6.5 2h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div><b>Timber</b><span>25-minute timer complete</span></div>
+      </div>
+      <figcaption class="caption">The band is the clock.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="three">
+      <div class="card"><h3>Minutes, then Return</h3><p>Click the clock in the menu bar, or press your own global shortcut from any app. The minutes field is ready for typing, and Return starts the timer.</p></div>
+      <div class="card"><h3>The menu bar is the clock</h3><p>A translucent band of your chosen color spans the whole menu bar and shrinks from right to left. Menus, icons and clicks all work through it as usual.</p></div>
+      <div class="card"><h3>Presets for the usual ones</h3><p>Save named, colored timers, like a 25-minute focus block or a 3-minute tea, and start any of them with one click.</p></div>
+      <div class="card"><h3>A clear finish</h3><p>When time is up you get a notification with the title and system sound you picked in Settings, even if Timber isn't in front.</p></div>
+      <div class="card"><h3>Keeps time across restarts</h3><p>Timber counts toward a fixed end time, not with a ticking counter, so it doesn't drift. Quit it, restart your Mac, and the timer carries on.</p></div>
+      <div class="card"><h3>Quiet and native</h3><p>A small SwiftUI menu bar app with no Dock icon, native Settings, and light and dark mode.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p>Either way you get the same signed and notarized app.</p>
+    <div class="install" style="margin-top:22px">
+      <div class="box">
+        <h3>With Homebrew</h3>
+        <p>In Terminal, run:</p>
+        <div class="cmd"><code id="brew">brew install --cask magia-practica/tap/timber</code><button class="copy" type="button" data-copy="brew">Copy</button></div>
+        <p>Then open Timber from your Applications folder. To update later:</p>
+        <div class="cmd"><code id="upgrade">brew upgrade --cask timber</code><button class="copy" type="button" data-copy="upgrade">Copy</button></div>
+        <p>To remove it:</p>
+        <div class="cmd"><code id="unbrew">brew uninstall --cask timber</code><button class="copy" type="button" data-copy="unbrew">Copy</button></div>
+      </div>
+      <div class="box">
+        <h3>Download the app</h3>
+        <ol class="steps">
+          <li>Download the latest <code>Timber-&lt;version&gt;.dmg</code> from the <a href="https://github.com/magia-practica/timber/releases/latest">Releases page</a>.</li>
+          <li>Open the DMG and drag <b>Timber</b> into <b>Applications</b>.</li>
+          <li>Open Timber from Applications. Its clock icon appears in the menu bar.</li>
+        </ol>
+        <p class="small">To uninstall, quit Timber from its menu bar popover, then move Timber from Applications to the Trash.</p>
+        <a class="btn" style="margin-top:8px" href="https://github.com/magia-practica/timber/releases/latest">Go to the latest release</a>
+      </div>
+    </div>
+    <h3 style="margin-top:34px">Permissions</h3>
+    <p><b>Notifications (optional).</b> Timber asks the first time you start a timer, so it can tell you when time is up. Say no and the band still runs; you just won't get the alert.</p>
+  </div>
+</section>
+
+<section class="band alt" id="price">
+  <div class="wrap price">
+    <div>
+      <h2>Try it free, then buy it once</h2>
+      <p>Your first 10 timers are free, at any length, with every feature on. After that, timers without a license stop at 2 minutes. A license is a one-time purchase through Polar, with no subscription. Enter your key in Timber's Settings, under License.</p>
+      <div class="cta"><a class="btn primary" href="https://buy.polar.sh/polar_cl_iKAe0uY5GD9KwBtzU5ueWkV8EUSjUV5ztKQjt1Wmn1Y">Buy Timber</a></div>
+    </div>
+    <div class="tag">10<small>full-length timers, free</small></div>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <h2>Privacy</h2>
+    <div class="facts">
+      <div class="fact"><b>0</b><span>analytics or crash reports</span></div>
+      <div class="fact"><b>1</b><span>thing it talks to: Polar, to check your license key</span></div>
+      <div class="fact"><b>Local</b><span>timers, presets and settings stay on your Mac</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="questions">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Does the band get in the way of my menus?</summary><p>No. It ignores the mouse, so every click goes straight to the menu bar underneath, and it is translucent so menu titles and icons stay readable.</p></details>
+    <details><summary>What about more than one display?</summary><p>The band follows your main display and moves when you change resolution or rearrange screens.</p></details>
+    <details><summary>Can I change the color while a timer runs?</summary><p>Yes. Pick a new swatch in the popover and the band changes right away.</p></details>
+    <details><summary>How do updates work?</summary><p>New versions are posted on the <a href="https://github.com/magia-practica/timber/releases">Releases page</a>. With Homebrew, <code>brew upgrade --cask timber</code> fetches the latest.</p></details>
+    <details><summary>I need help or found a bug.</summary><p>Please open an issue on the <a href="https://github.com/magia-practica/timber/issues">Timber issues page</a>.</p></details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Timber is made by Magia Practica.</span>
+    <span><a href="https://github.com/magia-practica/timber/releases/latest">Download</a> · <a href="https://buy.polar.sh/polar_cl_iKAe0uY5GD9KwBtzU5ueWkV8EUSjUV5ztKQjt1Wmn1Y">Buy</a> · <a href="https://github.com/magia-practica/timber/issues">Support</a></span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = document.getElementById(b.dataset.copy).textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = 'Copied';
+      setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>

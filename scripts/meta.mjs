@@ -51,8 +51,13 @@ export function parseMeta(input) {
   const html = input.replace(/<!--[\s\S]*?-->/g, "");
   const r = {
     applicationName: null, ogTitle: null, title: null, ogDescription: null,
-    description: null, ogImage: null, appleTouchIcon: null, icon: null,
+    description: null, ogImage: null, appleTouchIcon: null, icon: null, h1: null,
+    pm: {
+      price: null, pricing: null, headline: null, action: null, action2: null,
+      brew: null, platforms: null, accent: null, hero: null,
+    },
   };
+  const PM = { "pm:action-2": "action2" };
   const first = (key, value) => { if (r[key] === null) r[key] = clean(value); };
 
   for (const [tag] of html.matchAll(tagRe("meta"))) {
@@ -64,6 +69,10 @@ export function parseMeta(input) {
     else if (key === "og:description") first("ogDescription", a.content);
     else if (key === "og:image") first("ogImage", a.content);
     else if (key === "description") first("description", a.content);
+    else if (key.startsWith("pm:")) {
+      const field = PM[key] ?? key.slice(3);
+      if (field in r.pm && r.pm[field] === null) r.pm[field] = clean(a.content);
+    }
   }
   for (const [tag] of html.matchAll(tagRe("link"))) {
     const a = attrs(tag);
@@ -74,5 +83,7 @@ export function parseMeta(input) {
   }
   const t = /<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(html);
   if (t) first("title", t[1]);
+  const h = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
+  if (h) first("h1", h[1].replace(/<[^>]*>/g, " "));
   return r;
 }

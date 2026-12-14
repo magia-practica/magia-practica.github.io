@@ -8,7 +8,11 @@ import { SITE_BASE, PLATFORM_TOPICS, TIMEOUT_MS } from "./config.mjs";
  *   repo: string, name: string, pitch: string, image: string|null,
  *   monogram: {letter: string, hue: number}, siteUrl: string, repoUrl: string,
  *   releasesUrl: string|null, version: string|null, releasedAt: string|null,
- *   platforms: string[]
+ *   platforms: string[], price: string|null,
+ *   pricing: "free"|"open-source"|"trial"|"paid"|null, headline: string,
+ *   actions: {label: string, url: string}[], brew: string|null, accent: string,
+ *   accentInk: string,
+ *   hero: {kind: "url", url: string} | {kind: "selector", selector: string} | null
  * }} App
  */
 
@@ -63,6 +67,46 @@ const absolute = (value, base) => {
   }
 };
 
+/** "Label | URL", split on the last "|"; the URL must resolve to http(s). */
+export function parseAction(value, siteUrl) {
+  if (!value) return null;
+  const at = value.lastIndexOf("|");
+  if (at < 0) return null;
+  const label = value.slice(0, at).trim();
+  const url = absolute(value.slice(at + 1).trim(), siteUrl);
+  return label && url ? { label, url } : null;
+}
+
+/** Text colour for a button filled with `accent`: dark on light accents (WCAG luminance > 0.5). */
+export function accentInk(accent) {
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(accent);
+  if (!m) return "#ffffff";
+  const lin = (h) => {
+    const c = parseInt(h, 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  const L = 0.2126 * lin(m[1]) + 0.7152 * lin(m[2]) + 0.0722 * lin(m[3]);
+  return L > 0.5 ? "#1f1a2e" : "#ffffff";
+}
+
+const PRICINGS = ["free", "open-source", "trial", "paid"];
+const MEDIA_EXT = /\.(png|jpe?g|webp|gif|mp4|webm)$/i;
+
+function heroFrom(value, siteUrl) {
+  if (!value) return null;
+  if (MEDIA_EXT.test(value) || value.includes("/")) {
+    const url = absolute(value, siteUrl);
+    return url ? { kind: "url", url } : null;
+  }
+  return { kind: "selector", selector: value };
+}
+
+function pricingFrom(price, pricing) {
+  if (!price) return null;
+  if (PRICINGS.includes(pricing)) return pricing;
+  return /^free\b/i.test(price) ? "free" : "paid";
+}
+
 /** @returns {Promise<App>} */
 export async function resolveApp(repo, html, release, { fetch }) {
   const m = parseMeta(html ?? "");
@@ -81,17 +125,34 @@ export async function resolveApp(repo, html, release, { fetch }) {
   }
 
   const topics = repo.topics ?? [];
+  const pm = m.pm;
+  const tagged = pm.platforms ? pm.platforms.toLowerCase().split(/\s+/) : null;
+  const releasesUrl = release ? `${repo.html_url}/releases` : null;
+  const hue = monogramHue(name);
+  const accent = pm.accent && /^#[0-9a-f]{6}$/i.test(pm.accent) ? pm.accent : `hsl(${hue} 55% 45%)`;
+  const actions = [
+    parseAction(pm.action, siteUrl) ?? { label: "Visit site", url: siteUrl },
+    parseAction(pm.action2, siteUrl) ?? (releasesUrl ? { label: "Releases", url: releasesUrl } : null),
+  ].filter(Boolean);
   return {
     repo: repo.name,
     name,
     pitch,
     image,
-    monogram: { letter: [...name][0]?.toUpperCase() ?? "?", hue: monogramHue(name) },
+    monogram: { letter: [...name][0]?.toUpperCase() ?? "?", hue },
     siteUrl,
     repoUrl: repo.html_url,
-    releasesUrl: release ? `${repo.html_url}/releases` : null,
+    releasesUrl,
     version: release?.tag_name ?? null,
     releasedAt: release?.published_at ?? null,
-    platforms: PLATFORM_TOPICS.filter((t) => topics.includes(t)),
+    platforms: PLATFORM_TOPICS.filter((t) => (tagged ?? topics).includes(t)),
+    price: pm.price,
+    pricing: pricingFrom(pm.price, pm.pricing),
+    headline: pm.headline ?? m.h1 ?? pitch,
+    actions,
+    brew: pm.brew,
+    accent,
+    accentInk: accentInk(accent),
+    hero: heroFrom(pm.hero, siteUrl),
   };
 }

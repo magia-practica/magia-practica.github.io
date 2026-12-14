@@ -129,3 +129,181 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
 </head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <div class="brand"><img src="icon.png" alt="" width="34" height="34">Nag for macOS</div>
+      <h1>The reminder that won’t take the hint.</h1>
+      <p class="lede">Type a title, press Return, and Nag posts a native notification that stays on screen until you deal with it. No dock icon, no inbox, no account. Then it gets out of your way.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Download free</a>
+        <a class="btn" href="https://github.com/magia-practica/nag/releases/latest">Latest release</a>
+      </div>
+      <p class="small">Free. Signed and notarized by Apple. Requires macOS 26 Tahoe or later.</p>
+      <nav class="scroll" aria-label="On this page">
+        <a href="#how">How it works</a><a href="#install">Install</a><a href="#setup">Make it stick</a><a href="#launchers">Launchers</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a>
+      </nav>
+    </div>
+    <figure class="stage" aria-label="Animation: three reminders are typed into the small Nag window and sent, one after another: Call the plumber, before noon (555)-867-5309; Remind Stephanie she’s awesome, I love you babe; and Move laundry to the dryer. Each notification stays on screen, so they stack up in the corner.">
+      <div class="mb" aria-hidden="true">
+        <span>●</span><span class="bold">Finder</span>
+        <span class="menus">File</span><span class="menus">Edit</span><span class="menus">View</span>
+        <span class="right">Tue 9:41</span>
+      </div>
+      <div class="win n1" aria-hidden="true">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="row"><span>Title</span><div class="field t"><span class="typed">Call the plumber</span></div></div>
+        <div class="row"><span>Subtitle</span><div class="field s"><span class="typed sub">before noon (555)-867-5309</span></div></div>
+        <div class="row"><span>Message</span><div class="field"></div></div>
+        <div class="btns"><b>Cancel</b><b class="send">Send</b></div>
+      </div>
+      <div class="win n2" aria-hidden="true">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="row"><span>Title</span><div class="field t"><span class="typed">Remind Stephanie she’s awesome</span></div></div>
+        <div class="row"><span>Subtitle</span><div class="field s"><span class="typed sub">I love you babe</span></div></div>
+        <div class="row"><span>Message</span><div class="field"></div></div>
+        <div class="btns"><b>Cancel</b><b class="send">Send</b></div>
+      </div>
+      <div class="win n3" aria-hidden="true">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="row"><span>Title</span><div class="field t"><span class="typed">Move laundry to the dryer</span></div></div>
+        <div class="row"><span>Subtitle</span><div class="field s"></div></div>
+        <div class="row"><span>Message</span><div class="field"></div></div>
+        <div class="btns"><b>Cancel</b><b class="send">Send</b></div>
+      </div>
+      <div class="stack">
+      <div class="note n1" aria-hidden="true">
+        <img src="icon.png" alt="">
+        <div class="t"><b>Call the plumber</b><span>before noon (555)-867-5309</span></div>
+      </div>
+      <div class="note n2" aria-hidden="true">
+        <img src="icon.png" alt="">
+        <div class="t"><b>Remind Stephanie she’s awesome</b><span>I love you babe</span></div>
+      </div>
+      <div class="note n3" aria-hidden="true">
+        <img src="icon.png" alt="">
+        <div class="t"><b>Move laundry to the dryer</b></div>
+      </div>
+      </div>
+      <figcaption class="caption">Banners leave. Nags stay until you close them.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="three">
+      <div class="card"><h3>Launch, type, Return</h3><p>Nag opens one small window with the cursor already in Title. Add a subtitle or message if you like. <kbd>Return</kbd> sends, <kbd>Esc</kbd> cancels.</p></div>
+      <div class="card"><h3>It stays put</h3><p>With Nag’s alert style set to Alerts, the notification waits in the corner of your screen until you close it. No more reminders that vanish while you’re looking away.</p></div>
+      <div class="card"><h3>Then it’s gone</h3><p>Nag quits the moment it sends. There’s no Dock icon, no menu bar item and nothing running in the background.</p></div>
+      <div class="card"><h3>Built for launchers</h3><p>Because it opens, sends and quits, Nag is a natural fit for Alfred, Raycast, Spotlight, Shortcuts or a one-line <code>open -a Nag</code>.</p></div>
+      <div class="card"><h3>Click to nag again</h3><p>Clicking a delivered nag opens a fresh Nag window, ready for the next one.</p></div>
+      <div class="card"><h3>Truly native</h3><p>Real macOS notifications, so Focus modes, Notification Center and your notification settings all work the way you expect.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p>Either way you get the same signed, notarized and stapled app.</p>
+    <div class="install" style="margin-top:22px">
+      <div class="box">
+        <h3>With Homebrew</h3>
+        <p>In Terminal, run:</p>
+        <div class="cmd"><code id="brew">brew install --cask magia-practica/tap/nag</code><button class="copy" type="button" data-copy="brew">Copy</button></div>
+        <p>To update later:</p>
+        <div class="cmd"><code id="upgrade">brew upgrade --cask nag</code><button class="copy" type="button" data-copy="upgrade">Copy</button></div>
+        <p>To remove it:</p>
+        <div class="cmd"><code id="unbrew">brew uninstall --cask nag</code><button class="copy" type="button" data-copy="unbrew">Copy</button></div>
+      </div>
+      <div class="box">
+        <h3>Download the app</h3>
+        <ol class="steps">
+          <li>Download the latest <code>Nag-&lt;version&gt;.dmg</code> from the <a href="https://github.com/magia-practica/nag/releases/latest">Releases page</a>.</li>
+          <li>Open the DMG and drag <b>Nag</b> into <b>Applications</b>.</li>
+          <li>Open Nag and click <b>Allow</b> when macOS asks about notifications.</li>
+        </ol>
+        <p class="small">To uninstall, move Nag from Applications to the Trash. It doesn’t leave anything running.</p>
+        <a class="btn" style="margin-top:8px" href="https://github.com/magia-practica/nag/releases/latest">Go to the latest release</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="setup">
+  <div class="wrap setup">
+    <div>
+      <h2>One setting makes it stick</h2>
+      <p>macOS shows new apps’ notifications as <b>Banners</b>, which slide away after a few seconds. Switch Nag to <b>Alerts</b> once and every nag stays on screen until you close it.</p>
+      <ol class="steps">
+        <li>Open <b>System Settings → Notifications → Nag</b>.</li>
+        <li>Set the alert style to <b>Alerts</b>.</li>
+      </ol>
+      <p class="small">Nag shows a reminder with an <b>Open Settings</b> button until you do, so you can’t miss it.</p>
+    </div>
+    <div class="compare" role="list">
+      <div class="cmpr" role="listitem"><b>Banners</b><span>Slide in, then disappear on their own. The macOS default.</span></div>
+      <div class="cmpr on" role="listitem"><b>Alerts</b><span>Stay on screen until you close them. What Nag is for.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="launchers">
+  <div class="wrap">
+    <h2>Call it from anywhere</h2>
+    <div class="three">
+      <div class="card"><h3>Alfred</h3><p>Make a workflow with a keyword trigger connected to a <b>Launch Apps</b> action that targets <code>Nag.app</code>.</p></div>
+      <div class="card"><h3>Raycast or Spotlight</h3><p>Just type “Nag” and press <kbd>Return</kbd>. The window is ready for typing.</p></div>
+      <div class="card"><h3>Terminal and scripts</h3><p>Run <code>open -a Nag</code> from a shell, a Shortcut, or any tool that can run a command.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="privacy">
+  <div class="wrap">
+    <h2>Privacy</h2>
+    <div class="facts">
+      <div class="fact"><b>0</b><span>network connections</span></div>
+      <div class="fact"><b>0</b><span>analytics or crash reports</span></div>
+      <div class="fact"><b>0</b><span>accounts or sign-ins</span></div>
+      <div class="fact"><b>Local</b><span>your nags go straight to macOS and nowhere else</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>My nag disappeared after a few seconds.</summary><p>Nag’s alert style is still set to Banners. Open <b>System Settings → Notifications → Nag</b> and choose <b>Alerts</b>.</p></details>
+    <details><summary>Nothing shows up at all.</summary><p>Notifications for Nag may be off, or a Focus mode may be holding them. Check <b>System Settings → Notifications → Nag</b> and make sure <b>Allow notifications</b> is on. Nag also tells you in its window when notifications are turned off.</p></details>
+    <details><summary>Can I add more than one line?</summary><p>Yes. In the Message field, press <kbd>Option</kbd>-<kbd>Return</kbd> for a new line.</p></details>
+    <details><summary>Does it cost anything?</summary><p>No. Nag is free.</p></details>
+    <details><summary>How do updates work?</summary><p>New versions are posted on the <a href="https://github.com/magia-practica/nag/releases">Releases page</a>. With Homebrew, <code>brew upgrade --cask nag</code> fetches the latest.</p></details>
+    <details><summary>I need help or found a bug.</summary><p>Please open an issue on the <a href="https://github.com/magia-practica/nag/issues">Nag issues page</a>.</p></details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Nag is made by Magia Practica.</span>
+    <span><a href="https://github.com/magia-practica/nag/releases/latest">Download</a> · <a href="https://github.com/magia-practica/nag/issues">Support</a></span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = document.getElementById(b.dataset.copy).textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = 'Copied';
+      setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>

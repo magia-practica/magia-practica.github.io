@@ -89,3 +89,130 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
 </head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <div class="brand" aria-hidden="true">
+        <svg viewBox="0 0 26 26"><rect x="2" y="4" width="22" height="7" rx="2.5" fill="currentColor"/><rect x="2" y="4" width="22" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2.4"/></svg>
+        Shade for macOS
+      </div>
+      <h1>Roll any window up into its title bar.</h1>
+      <p class="lede">Shade brings back classic Mac OS WindowShade. Double-click a title bar, in any app, and the window rolls up so only the bar is left. Double-click again and it rolls back down, right where you left it.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Download free trial</a>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_w4foa2iwRFCTezmYEJictZkEPfqcTbX9YiLTZ4aWEpt">Buy for $5</a>
+      </div>
+      <p class="small">14 days free with everything switched on. Requires macOS 26 Tahoe or later.</p>
+      <nav class="scroll" aria-label="On this page">
+        <a href="#how">How it works</a><a href="#install">Install</a><a href="#price">Price</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a>
+      </nav>
+    </div>
+    <figure class="stage" style="margin:0" aria-label="Animation: a window rolls up into its title bar after a double-click, then rolls back down.">
+      <div class="win">
+        <div class="tb"><i></i><i></i><i></i><span>Notes for Tuesday</span></div>
+        <div class="body" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      </div>
+      <div class="click" aria-hidden="true"></div>
+      <figcaption class="caption">Double-click the title bar. That's it.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="three">
+      <div class="card"><h3>Double-click to shade</h3><p>Any standard window in any app rolls up into its title bar. Prefer a modifier, like ⌥ double-click, or a keyboard shortcut? Pick one in Settings.</p></div>
+      <div class="card"><h3>Move the bar around</h3><p>Drag a shaded bar anywhere. When you expand it, the window opens where the bar is. Close and minimize still work from the bar.</p></div>
+      <div class="card"><h3>Find everything again</h3><p>Every shaded window is listed in Shade's menu bar menu, with Expand All one click away. If something else brings a shaded window forward, Shade expands it.</p></div>
+      <div class="card"><h3>Never loses a window</h3><p>Quit, pause or a crash: Shade puts every window back at its full size. With launch at login on, it restarts on its own if it ever crashes.</p></div>
+      <div class="card"><h3>Feels like part of the Mac</h3><p>A quiet menu bar app with native Settings, light and dark mode, Reduce Motion support, and a short first-run setup.</p></div>
+      <div class="card"><h3>Pause any time</h3><p>Pause Shade from the menu bar and every shaded window comes back. Resume whenever you like.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p>Either way you get the same signed, notarized app, and Shade keeps itself up to date after that.</p>
+    <div class="install" style="margin-top:22px">
+      <div class="box">
+        <h3>With Homebrew</h3>
+        <p>In Terminal, run:</p>
+        <div class="cmd"><code id="brew">brew install --cask magia-practica/tap/shade</code><button class="copy" type="button" data-copy="brew">Copy</button></div>
+        <p>Then open Shade from your Applications folder. To remove it later:</p>
+        <div class="cmd"><code id="unbrew">brew uninstall --cask shade</code><button class="copy" type="button" data-copy="unbrew">Copy</button></div>
+      </div>
+      <div class="box">
+        <h3>Download the app</h3>
+        <ol class="steps">
+          <li>Download the latest <code>Shade-&lt;version&gt;.dmg</code> from the <a href="https://github.com/magia-practica/shade/releases/latest">Releases page</a>.</li>
+          <li>Open the DMG and drag <b>Shade</b> into <b>Applications</b>.</li>
+          <li>Open Shade from Applications. The first-run setup walks you through the rest.</li>
+        </ol>
+        <p class="small">To uninstall, choose Quit from Shade's menu bar icon, then move Shade from Applications to the Trash.</p>
+        <a class="btn" style="margin-top:8px" href="https://github.com/magia-practica/shade/releases/latest">Go to the latest release</a>
+      </div>
+    </div>
+    <h3 style="margin-top:34px">Permissions</h3>
+    <p><b>Accessibility (required).</b> Shade uses it to notice double-clicks on title bars and to move windows. It sees mouse clicks only, never your keystrokes.</p>
+    <p><b>Screen Recording (optional).</b> Lets Shade show a picture of the real title bar on the rolled-up bar. Skip it and Shade still works, with a plain bar instead.</p>
+  </div>
+</section>
+
+<section class="band alt" id="price">
+  <div class="wrap price">
+    <div>
+      <h2>Try it free, then buy it once</h2>
+      <p>Shade is free for 14 days with every feature switched on. After that it's a one-time $5 purchase through Polar: no subscription. Your license key works on up to 3 Macs; enter it in Shade's Settings.</p>
+      <div class="cta"><a class="btn primary" href="https://buy.polar.sh/polar_cl_w4foa2iwRFCTezmYEJictZkEPfqcTbX9YiLTZ4aWEpt">Buy Shade for $5</a></div>
+      <p class="small">If the trial ends before you buy, Shade expands every shaded window and steps aside. Nothing is lost.</p>
+    </div>
+    <div class="tag">$5<small>once, for up to 3 Macs</small></div>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <h2>Privacy</h2>
+    <div class="facts">
+      <div class="fact"><b>0</b><span>analytics or crash reports</span></div>
+      <div class="fact"><b>2</b><span>things it talks to: Polar for your license, and the update check</span></div>
+      <div class="fact"><b>RAM</b><span>only home for title bar pictures; never saved or sent</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="questions">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Which windows can't be shaded?</summary><p>Full-screen windows, sheets and dialogs, apps you exclude in Settings, and apps that don't describe their windows to macOS (many games). In those cases the double-click does whatever it normally does.</p></details>
+    <details><summary>Does it work with the Desktop &amp; Dock double-click setting?</summary><p>Yes. Shade catches the double-click first, so there's nothing to change in System Settings.</p></details>
+    <details><summary>How do updates work?</summary><p>Shade checks once a day and asks before installing anything. You can turn automatic checks off in Settings. Homebrew installs update the same way.</p></details>
+    <details><summary>I need help or found a bug.</summary><p>Please open an issue on the <a href="https://github.com/magia-practica/shade/issues">Shade issues page</a>.</p></details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Shade is made by Magia Practica.</span>
+    <span><a href="https://github.com/magia-practica/shade/releases/latest">Download</a> · <a href="https://buy.polar.sh/polar_cl_w4foa2iwRFCTezmYEJictZkEPfqcTbX9YiLTZ4aWEpt">Buy</a> · <a href="https://github.com/magia-practica/shade/issues">Support</a></span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = document.getElementById(b.dataset.copy).textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = 'Copied';
+      setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>

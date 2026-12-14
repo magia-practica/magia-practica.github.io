@@ -63,3 +63,69 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px;padding-
 @media(max-width:760px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row.flip>div{order:0}.steps>div>div{grid-template-columns:minmax(0,1fr)}.get a{flex:1 1 130px}}
 </style>
 </head>
+<body>
+<header class="hero"><div class="in">
+  <div class="name"><img src="img/icon.png" alt="" width="38" height="38">Roll Call</div>
+  <h1>See what’s on your network</h1>
+  <p>Roll Call finds the phones, printers, speakers and computers around you, and remembers what you call them.</p>
+  <div class="get">
+    <a data-file="Roll-Call-macOS.dmg" href="https://github.com/magia-practica/rollcall/releases/latest">Mac<small>macOS 11 or newer</small></a>
+    <a data-file="Roll-Call-Windows.msi" href="https://github.com/magia-practica/rollcall/releases/latest">Windows<small>64-bit installer</small></a>
+    <a data-file="Roll-Call-Linux.deb" href="https://github.com/magia-practica/rollcall/releases/latest">Linux<small>Ubuntu and Debian</small></a>
+  </div>
+  <p class="also">Also: <a data-file="Roll-Call-Linux.flatpak" href="https://github.com/magia-practica/rollcall/releases/latest">Flatpak</a> for any Linux · <a data-file="Roll-Call-Windows.zip" href="https://github.com/magia-practica/rollcall/releases/latest">Windows zip</a> · <a data-file="Roll-Call-Linux.tar.gz" href="https://github.com/magia-practica/rollcall/releases/latest">Linux tar.gz</a></p>
+  <div class="brew">On a Mac with Homebrew:<div class="cmd"><code>brew trust magia-practica/rollcall<br>brew install --cask magia-practica/rollcall/roll-call</code><button type="button" id="copy-hero">Copy</button></div></div>
+  <p class="note" id="version">Downloads are on the releases page.</p>
+  <picture class="shot"><source srcset="img/list-dark.jpg" media="(prefers-color-scheme:dark)"><img src="img/list-light.jpg" width="1800" height="1190" alt="Roll Call’s main window: a strip showing every address on the network, above a list of devices with their names, makers and addresses. Sample devices."></picture>
+</div></header>
+<main>
+  <section class="in four">
+    <div><h3>Find</h3><p>A check takes about ten seconds and lists each device that answers.</p></div>
+    <div><h3>Name</h3><p>Call it “Kitchen speaker” once, and that’s its name from then on.</p></div>
+    <div><h3>Notice</h3><p>Anything that hasn’t been on your network before is marked as new.</p></div>
+    <div><h3>Wake</h3><p>Send a Wake-on-LAN signal to computers, consoles and network drives that allow it.</p></div>
+  </section>
+  <section class="in row">
+    <div><h2>Keep notes on every device</h2><p>Write down where it lives, who it belongs to or when you bought it. Star the ones you care about, and save the whole list as a spreadsheet.</p></div>
+    <picture class="shot"><source srcset="img/device-dark.jpg" media="(prefers-color-scheme:dark)"><img loading="lazy" src="img/device-light.jpg" width="1800" height="1190" alt="A device’s own panel, with its name, notes and details. Sample devices."></picture>
+  </section>
+  <section class="in row flip">
+    <div><h2>Work out who made it</h2><p>An unfamiliar device is easier to place once you know its maker. Roll Call carries a list of more than 54,000 entries from the public IEEE registry, so most answers don’t need the internet.</p></div>
+    <picture class="shot"><source srcset="img/makers-dark.jpg" media="(prefers-color-scheme:dark)"><img loading="lazy" src="img/makers-light.jpg" width="1321" height="780" alt="Searching the built-in list of makers for Nintendo."></picture>
+  </section>
+  <section class="private"><div class="in"><h2>Your list stays on your computer</h2><p>Names, notes and settings are kept in a file on your own machine. If you ask Roll Call to look up a maker online, it sends only the half of the device’s address that identifies the maker.</p></div></section>
+  <section class="in steps"><h2>Opening it the first time</h2><div>
+    <div><h3>Mac</h3><div><p>With <a href="https://brew.sh">Homebrew</a>, run these two lines in Terminal. The first tells Homebrew to trust where Roll Call comes from; on a Homebrew older than 7, run only the second. <code>brew upgrade</code> then keeps it up to date.</p><div class="cmd"><code>brew trust magia-practica/rollcall<br>brew install --cask magia-practica/rollcall/roll-call</code><button type="button" id="copy-steps">Copy</button></div><p>Or download the disk image and drag Roll Call to Applications.</p><p>Either way, when it asks to find devices on your local network, choose <b>Allow</b>. Without that, macOS hides makers and devices can’t be woken.</p></div></div>
+    <div><h3>Windows</h3><div><p>Open the installer. It adds Roll Call to the Start menu, and a newer one replaces an older one. If SmartScreen appears, choose <b>More info</b>, then <b>Run anyway</b>.</p><p>The zip needs no installing: unzip it and open Roll Call.</p></div></div>
+    <div><h3>Linux</h3><div><p>On Ubuntu or Debian, install the .deb from the folder it downloaded to:</p><div class="cmd"><code>sudo apt install ./Roll-Call-Linux.deb</code><button type="button">Copy</button></div><p>On any other Linux, use the Flatpak. The first time, it also fetches the shared Freedesktop runtime from Flathub.</p><div class="cmd"><code>flatpak install --user Roll-Call-Linux.flatpak</code><button type="button">Copy</button></div><p>Or unpack the tar.gz and run <code>./roll-call</code>. It uses the <code>ip</code> and <code>ping</code> commands.</p></div></div>
+  </div></section>
+</main>
+<footer><div class="in">Devices in the pictures are made up. <a href="https://github.com/magia-practica/rollcall/releases">All releases</a> · <a href="https://github.com/magia-practica/rollcall/issues">Report a problem</a></div></footer>
+<script>
+{
+  for (const b of document.querySelectorAll('.cmd button')) {
+    b.addEventListener('click', () => {
+      navigator.clipboard?.writeText(b.previousElementSibling.innerText).then(() => {
+        b.textContent = 'Copied';
+        setTimeout(() => b.textContent = 'Copy', 2000);
+      }).catch(() => {});
+    });
+  }
+
+  // Points each button straight at its file once there is a release; until then they open the releases page.
+  const note = document.getElementById('version');
+  fetch('https://api.github.com/repos/magia-practica/rollcall/releases/latest').then(r => {
+    if (r.status === 404) note.textContent = 'The first release is on its way.';
+    return r.ok ? r.json() : null;
+  }).then(rel => {
+    if (!rel) return;
+    for (const a of document.querySelectorAll('[data-file]')) {
+      const f = rel.assets.find(x => x.name === a.dataset.file);
+      if (f) a.href = f.browser_download_url;
+    }
+    note.textContent = 'Latest version: ' + rel.tag_name;
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>
