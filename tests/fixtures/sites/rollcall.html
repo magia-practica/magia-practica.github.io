@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll Call</title>
+<meta name="description" content="Roll Call finds the devices on your network, remembers the names you give them, looks up who made them and sends a wake-up signal. For Mac, Windows and Linux.">
+<meta property="og:title" content="Roll Call">
+<meta property="og:description" content="See, name and wake the devices on your network.">
+<meta property="og:image" content="https://magia-practica.github.io/rollcall/img/list-light.jpg">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/Figtree-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/Figtree-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/Figtree-Bold.ttf);font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10161c);--ink:light-dark(#17212b,#e8eef3);--sub:light-dark(#566472,#9cabb9);--line:light-dark(#dae1e7,#2a3742);--link:light-dark(#8a2c5a,#ec93bc);--plum:light-dark(#8a2c5a,#4a1832);--amber:#f4b23c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px);letter-spacing:-.02em}
+h2{font-size:clamp(27px,3.2vw,38px);letter-spacing:-.015em}
+h3{font-size:20px}
+p{margin:0;max-width:62ch}
+img{display:block;max-width:100%;height:auto}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}
+.hero{background:var(--plum);color:#fff;padding-top:24px;margin-bottom:clamp(90px,18vw,250px)}
+.name{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px}
+.name img{width:38px;height:38px;border-radius:9px}
+.hero .in{display:grid;gap:22px}
+.hero h1{margin-top:clamp(20px,4vw,48px);max-width:15ch}
+.hero p{font-size:19px;max-width:52ch}
+.get{display:flex;flex-wrap:wrap;gap:12px}
+.get a{display:block;background:#fff;color:#5c1a3a;border-radius:12px;padding:11px 20px;text-decoration:none;font-weight:700}
+.get a:hover{background:var(--amber);color:#3d2500}
+.get small{display:block;font-weight:400;font-size:14px}
+.also{margin-top:12px;font-size:15px}.also a{color:inherit}
+.hero .note{font-size:15px}
+.brew{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px}
+.cmd{display:flex;align-items:center;gap:4px;max-width:100%;background:#00000030;border-radius:10px;padding:4px 4px 4px 14px}
+.cmd code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;user-select:all}
+.cmd button{flex:none;min-height:36px;border:0;border-radius:8px;padding:0 12px;background:#ffffff26;color:inherit;font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}
+.cmd button:hover{background:#ffffff40}
+.cmd button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.steps .cmd{background:light-dark(#f1ecef,#1f2a34);color:var(--ink);margin-top:10px;width:fit-content}
+.steps .cmd button{background:light-dark(#e3d6dd,#2a3742)}
+.hero .shot{margin-top:14px;margin-bottom:calc(-1*clamp(90px,18vw,250px))}
+.shot img{border-radius:14px;box-shadow:0 24px 60px #0006;width:100%}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,76px)}
+.row.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.row.flip>div{order:2}
+.row p,.four p,.steps p{color:var(--sub);margin-top:12px}
+.row .shot img{box-shadow:0 10px 34px #0003}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px 40px;padding-block:clamp(56px,7vw,90px) 20px}
+.four p{margin-top:6px}
+.private{background:var(--amber);color:#2f1d00;padding-block:clamp(36px,5vw,64px);margin-top:30px}
+.private p{font-size:19px;margin-top:12px}
+.steps{padding-block:clamp(40px,6vw,76px)}
+.steps>div>div{border-top:1px solid var(--line);padding-block:18px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px}
+.steps>div>div p{margin:0}.steps>div>div p+p,.steps .cmd+p{margin-top:10px}
+.steps>div{margin-top:22px}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px;padding-block:24px 40px}
+@media(max-width:760px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row.flip>div{order:0}.steps>div>div{grid-template-columns:minmax(0,1fr)}.get a{flex:1 1 130px}}
+</style>
+</head>

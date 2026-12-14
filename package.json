@@ -1,0 +1,11 @@
+{
+  "name": "practical-magic-hub",
+  "private": true,
+  "type": "module",
+  "description": "Practical Magic: the Magia Practica hub site, built from the org's public Pages repos.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "build": "node scripts/build.mjs"
+  }
+}
