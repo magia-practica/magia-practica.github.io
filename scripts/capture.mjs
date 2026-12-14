@@ -40,9 +40,9 @@ async function defaultLaunch() {
   return chromium.launch();
 }
 
-async function captureOne(browser, plan, { outDir, recordMs, settleMs, tmp }) {
+/** Fills `entry` as it goes, so a later failure still leaves the still that was already saved. */
+async function captureOne(browser, plan, entry, { outDir, recordMs, settleMs, tmp }) {
   const media = join(outDir, "media");
-  const entry = {};
   const context = await browser.newContext({
     viewport: VIEWPORT,
     deviceScaleFactor: SCALE,
@@ -109,10 +109,11 @@ export async function captureAll(plans, { outDir, recordMs = 6000, settleMs = 50
     const tmp = await mkdtemp(join(tmpdir(), "pm-capture-"));
     try {
       for (const plan of plans) {
+        const entry = {};
         try {
-          manifest[plan.repo] = await withTimeout(captureOne(browser, plan, { outDir, recordMs, settleMs, tmp }), siteTimeoutMs);
+          manifest[plan.repo] = await withTimeout(captureOne(browser, plan, entry, { outDir, recordMs, settleMs, tmp }), siteTimeoutMs);
         } catch (err) {
-          manifest[plan.repo] = { error: err.message.split("\n")[0] };
+          manifest[plan.repo] = { ...(entry.still ? { still: entry.still } : {}), error: err.message.split("\n")[0] };
         }
       }
     } finally {

@@ -183,7 +183,7 @@ footer a{color:var(--soft)}
     slides.forEach((s, j) => {
       const v = s.querySelector("video");
       if (!v) return;
-      if (j === i && !still) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+      if (j === i && !still && !paused) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
     });
   };
   const show = (n) => {
@@ -208,7 +208,7 @@ footer a{color:var(--soft)}
     paused = !paused;
     pause.setAttribute("aria-pressed", String(paused));
     pause.setAttribute("aria-label", paused ? "Play the slideshow" : "Pause the slideshow");
-    arm();
+    play(); arm();
   });
   cinema.addEventListener("mouseenter", () => { hovering = true; arm(); });
   cinema.addEventListener("mouseleave", () => { hovering = false; arm(); });

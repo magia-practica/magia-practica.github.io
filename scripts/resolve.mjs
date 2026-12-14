@@ -77,16 +77,42 @@ export function parseAction(value, siteUrl) {
   return label && url ? { label, url } : null;
 }
 
-/** Text colour for a button filled with `accent`: dark on light accents (WCAG luminance > 0.5). */
-export function accentInk(accent) {
-  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(accent);
-  if (!m) return "#ffffff";
+const INK_DARK = "#1f1a2e";
+
+function luminance(hex) {
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
+  if (!m) return null;
   const lin = (h) => {
     const c = parseInt(h, 16) / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   };
-  const L = 0.2126 * lin(m[1]) + 0.7152 * lin(m[2]) + 0.0722 * lin(m[3]);
-  return L > 0.5 ? "#1f1a2e" : "#ffffff";
+  return 0.2126 * lin(m[1]) + 0.7152 * lin(m[2]) + 0.0722 * lin(m[3]);
+}
+
+const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+
+/** Text colour for a button filled with `accent`: whichever of white or dark ink contrasts more. */
+export function accentInk(accent) {
+  const L = luminance(accent);
+  if (L === null) return "#ffffff";
+  return contrast(L, luminance(INK_DARK)) > contrast(L, 1) ? INK_DARK : "#ffffff";
+}
+
+function hslHex(h, s, l) {
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => {
+    const k = (n + h / 30) % 12;
+    const c = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+    return Math.round(c * 255).toString(16).padStart(2, "0");
+  };
+  return `#${f(0)}${f(8)}${f(4)}`;
+}
+
+/** Untagged apps: hsl(hue 55% 45%), darkened until white text reaches 4.5:1. */
+function fallbackAccent(hue) {
+  let l = 0.45, hex = hslHex(hue, 0.55, l);
+  while (contrast(luminance(hex), 1) < 4.5 && l > 0.1) hex = hslHex(hue, 0.55, (l -= 0.01));
+  return hex;
 }
 
 const PRICINGS = ["free", "open-source", "trial", "paid"];
@@ -129,7 +155,7 @@ export async function resolveApp(repo, html, release, { fetch }) {
   const tagged = pm.platforms ? pm.platforms.toLowerCase().split(/\s+/) : null;
   const releasesUrl = release ? `${repo.html_url}/releases` : null;
   const hue = monogramHue(name);
-  const accent = pm.accent && /^#[0-9a-f]{6}$/i.test(pm.accent) ? pm.accent : `hsl(${hue} 55% 45%)`;
+  const accent = pm.accent && /^#[0-9a-f]{6}$/i.test(pm.accent) ? pm.accent : fallbackAccent(hue);
   const actions = [
     parseAction(pm.action, siteUrl) ?? { label: "Visit site", url: siteUrl },
     parseAction(pm.action2, siteUrl) ?? (releasesUrl ? { label: "Releases", url: releasesUrl } : null),

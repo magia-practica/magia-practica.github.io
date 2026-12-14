@@ -193,8 +193,8 @@ test("v2 resolve: hero kinds", async () => {
 test("v2 resolve: accent", async () => {
   const accent = async (v) => (await resolve(repo("x"), tagged([["accent", v]]))).accent;
   assert.equal(await accent("#B9560F"), "#B9560F");
-  assert.match(await accent("red"), /^hsl\(/);
-  assert.match(await accent("#fff"), /^hsl\(/);
+  assert.match(await accent("red"), /^#[0-9a-f]{6}$/);
+  assert.match(await accent("#fff"), /^#[0-9a-f]{6}$/);
   const app = await resolve(repo("x"), tagged([["accent", "#f5f0e0"]]));
   assert.equal(app.accentInk, "#1f1a2e");
 });
@@ -202,8 +202,25 @@ test("v2 resolve: accent", async () => {
 test("v2 accentInk", () => {
   assert.equal(accentInk("#f5f0e0"), "#1f1a2e");
   assert.equal(accentInk("#5b3fa8"), "#ffffff");
-  assert.equal(accentInk("#e0590f"), "#ffffff");
-  assert.equal(accentInk("hsl(40 55% 45%)"), "#ffffff");
+  // Mid-tone accents: whichever ink has the higher contrast wins (white on #e0590f is only 3.75:1).
+  assert.equal(accentInk("#e0590f"), "#1f1a2e");
+  assert.equal(accentInk("#f59e0b"), "#1f1a2e");
+  assert.equal(accentInk("#2f6b3c"), "#ffffff");
+  assert.equal(accentInk("#1f2fd6"), "#ffffff");
+});
+
+test("v2 fallback accent: ink gives at least 4.5:1 for every hue", async () => {
+  const lum = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  for (const name of ["Nag", "Timber", "Shade", "Vaire", "Roll Call", "Zed", "Quill", "Aster"]) {
+    const app = await resolve(repo(name.toLowerCase().replace(" ", "")), `<title>${name}</title>`);
+    assert.match(app.accent, /^#[0-9a-f]{6}$/, name);
+    assert.ok(ratio(app.accent, app.accentInk) >= 4.5, `${name}: ${app.accent} on ${app.accentInk} = ${ratio(app.accent, app.accentInk).toFixed(2)}`);
+  }
 });
 
 test("v2 platforms prefer pm:platforms, in canonical order, filtered", async () => {

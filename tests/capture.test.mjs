@@ -84,6 +84,14 @@ it("missing selector -> still + error", { skip, timeout: 60_000 }, async () => {
   assert.ok((await stat(join(outDir, "media/static-still.jpg"))).size > 0);
 });
 
+it("a failure after the still keeps the still (invalid selector)", { skip, timeout: 60_000 }, async () => {
+  const outDir = await mkdtemp(join(tmpdir(), "cap-"));
+  const m = await captureAll([{ repo: "static", siteUrl: `${base}/static`, selector: "[[bad" }], { outDir, recordMs: 1000 });
+  assert.equal(m.static.still, "media/static-still.jpg");
+  assert.ok(m.static.error);
+  assert.equal(m.static.video, undefined);
+});
+
 it("no selector -> still only", { skip, timeout: 60_000 }, async () => {
   const outDir = await mkdtemp(join(tmpdir(), "cap-"));
   const m = await captureAll([{ repo: "static", siteUrl: `${base}/static`, selector: null }], { outDir });
