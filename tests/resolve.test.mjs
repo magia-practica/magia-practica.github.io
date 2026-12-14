@@ -96,3 +96,10 @@ test("platforms", async () => {
   assert.deepEqual(app.platforms, ["macos", "linux"]);
   assert.deepEqual((await resolve(repo("rc", { topics: undefined }), null)).platforms, []);
 });
+
+test("app icons beat og:image (og:image is often a large screenshot)", async () => {
+  const app = await resolve(repo("rollcall"), site("rollcall"));
+  assert.equal(app.image, `${SITE_BASE}/rollcall/img/icon.png`);
+  const nag = await resolve(repo("nag"), site("nag"));
+  assert.equal(nag.image, `${SITE_BASE}/nag/icon.png`);
+});

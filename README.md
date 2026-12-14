@@ -16,7 +16,7 @@ For each app the card reads, from the app's live site:
 
 - **name**: `<meta name="application-name">`, else the part of `og:title` or `<title>` before the first `:`
 - **pitch**: `og:description`, else `<meta name="description">`, else the repo description
-- **image**: `og:image`, else `apple-touch-icon`, else `rel=icon`, else `icon.png`, else a letter tile
+- **image**: `apple-touch-icon`, else `rel=icon`, else `og:image`, else `icon.png`, else a letter tile
 
 The version and date come from the repo's latest GitHub release. Platforms come from the repo topics
 `macos`, `windows` and `linux`.

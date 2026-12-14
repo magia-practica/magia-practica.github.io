@@ -89,7 +89,7 @@ manual edit.
 |---|---|
 | Name | `meta[name=application-name]`; else the text before the first `:` in `og:title`; else the same from `<title>`; else the repo name, title-cased |
 | Pitch | `og:description`; else `meta[name=description]`; else the repo description |
-| Image | `og:image`; else `apple-touch-icon` or `rel=icon`; else `<site>/icon.png` if it returns 200; else a monogram tile generated from the name |
+| Image | `apple-touch-icon`; else `rel=icon`; else `og:image` (icons first: the tile is a 64px square and `og:image` is often a screenshot, as on Roll Call); else `<site>/icon.png` if it returns 200; else a monogram tile generated from the name |
 | Site URL | The repo's `homepage`; else `https://magia-practica.github.io/<repo>/` |
 | Version | The latest release's `tag_name` (no release: no version shown) |
 | Released | The latest release's `published_at` |

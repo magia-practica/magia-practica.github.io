@@ -52,7 +52,8 @@ export async function resolveApp(repo, html, release, { fetch }) {
   const pitch = m.ogDescription ?? m.description ?? (repo.description?.trim() || "");
 
   let image = null;
-  for (const candidate of [m.ogImage, m.appleTouchIcon, m.icon]) {
+  // Icons first: the tile is 64px square, and og:image is often a wide screenshot.
+  for (const candidate of [m.appleTouchIcon, m.icon, m.ogImage]) {
     if (candidate && (image = absolute(candidate, siteUrl))) break;
   }
   if (!image) {
