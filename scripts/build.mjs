@@ -8,7 +8,8 @@ import { ORG, TIMEOUT_MS } from "./config.mjs";
 import { listOrgRepos, isApp, sortApps, githubHeaders } from "./discover.mjs";
 import { resolveApp, siteUrlFor } from "./resolve.mjs";
 import { renderPage } from "./render.mjs";
-import { attachMedia } from "./media.mjs";
+import { attachMedia, planCaptures } from "./media.mjs";
+import { captureAll } from "./capture.mjs";
 
 async function siteHtml(fetch, url) {
   try {
@@ -31,7 +32,7 @@ async function latestRelease(fetch, token, name) {
   }
 }
 
-export async function build({ fetch, token, outDir, templatePath, now }) {
+export async function build({ fetch, token, outDir, templatePath, now, capture = captureAll }) {
   const repos = (await listOrgRepos({ fetch, token })).filter(isApp);
   if (repos.length === 0) throw new Error("Found no apps (public repos with a Pages site); refusing to publish an empty hub.");
 
@@ -40,18 +41,28 @@ export async function build({ fetch, token, outDir, templatePath, now }) {
     return resolveApp(repo, html, release, { fetch });
   })));
 
-  const template = await readFile(templatePath, "utf8");
-  const page = renderPage(apps.map((a) => attachMedia(a, undefined)), template, { now });
-
-  // Everything rendered: only now touch the output directory.
+  // Hero media: recorded videos and stills under outDir/media/. Never fatal.
   await mkdir(outDir, { recursive: true });
+  let manifest = {};
+  try {
+    manifest = (await capture(planCaptures(apps), { outDir })) ?? {};
+  } catch (err) {
+    console.warn(`::warning::Hero capture failed, using fallbacks: ${err.message}`);
+  }
+  for (const [repo, entry] of Object.entries(manifest)) {
+    if (entry.error) console.warn(`::warning::${repo}: ${entry.error}`);
+  }
+
+  const withMedia = apps.map((a) => attachMedia(a, manifest[a.repo]));
+  const template = await readFile(templatePath, "utf8");
+  const page = renderPage(withMedia, template, { now });
   const siteDir = dirname(templatePath);
   for (const entry of await readdir(siteDir, { withFileTypes: true })) {
     if (entry.isFile() && entry.name !== "template.html") await copyFile(join(siteDir, entry.name), join(outDir, entry.name));
   }
   await writeFile(join(outDir, ".nojekyll"), "");
   await writeFile(join(outDir, "index.html"), page);
-  return { apps };
+  return { apps: withMedia };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -64,7 +75,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       templatePath: join(root, "site/template.html"),
       now: new Date(),
     });
-    for (const a of apps) console.log(`${a.name.padEnd(14)} ${(a.version ?? "-").padEnd(9)} ${a.image ? "image" : "monogram"}`);
+    for (const a of apps) {
+      const pic = a.media.video ? "video" : a.media.image ? "image" : "monogram";
+      console.log(`${a.name.padEnd(14)} ${(a.version ?? "-").padEnd(9)} ${pic.padEnd(9)} ${a.price ?? "(no price)"}`);
+    }
     console.log(`Built dist/index.html with ${apps.length} apps.`);
   } catch (err) {
     console.error(`Build failed: ${err.message}`);

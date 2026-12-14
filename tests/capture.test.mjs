@@ -48,6 +48,10 @@ before(async () => {
 });
 after(() => server.close());
 
+/** Average colour of one frame, as [r, g, b]. */
+const avgColor = (file, t) => [...execFileSync("ffmpeg", ["-v", "error", "-ss", t, "-i", file, "-frames:v", "1",
+  "-vf", "scale=1:1:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])];
+
 const probe = (file) => JSON.parse(execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0",
   "-show_entries", "stream=codec_name,width,height:format=duration", "-of", "json", file]).toString());
 
@@ -57,11 +61,16 @@ it("records a selector to mp4 + jpeg poster", { skip, timeout: 60_000 }, async (
   assert.deepEqual(m.anim, { video: "media/anim.mp4", poster: "media/anim.jpg", still: "media/anim-still.jpg" });
   const info = probe(join(outDir, "media/anim.mp4"));
   assert.equal(info.streams[0].codec_name, "h264");
-  assert.equal(info.streams[0].width, 960);
-  assert.equal(info.streams[0].height % 2, 0);
+  assert.equal(info.streams[0].width, 400, "native crop width (400 css px), capped at 960");
+  assert.equal(info.streams[0].height, 300);
   const d = Number(info.format.duration);
   assert.ok(d >= 5.5 && d <= 6.5, `duration ${d}`);
   assert.ok((await stat(join(outDir, "media/anim.jpg"))).size > 0);
+  // The frames must show the animated element (orange→green), not the empty part of the video.
+  for (const t of ["0.5", "3", "5.5"]) {
+    const [r, g, b] = avgColor(join(outDir, "media/anim.mp4"), t);
+    assert.ok(!(Math.abs(r - g) < 12 && Math.abs(g - b) < 12), `frame at ${t}s is grey (${r},${g},${b})`);
+  }
   const manifest = JSON.parse(await readFile(join(outDir, "media/manifest.json"), "utf8"));
   assert.deepEqual(manifest, m);
 });
@@ -86,8 +95,8 @@ it("tall element is clipped to the viewport", { skip, timeout: 60_000 }, async (
   const m = await captureAll([{ repo: "tall", siteUrl: `${base}/tall`, selector: ".stage" }], { outDir, recordMs: 2000 });
   assert.equal(m.tall.video, "media/tall.mp4");
   const info = probe(join(outDir, "media/tall.mp4"));
-  assert.equal(info.streams[0].width, 960);
-  assert.equal(info.streams[0].height, 384, "1000x400 crop scaled to 960 wide");
+  assert.equal(info.streams[0].width, 500);
+  assert.equal(info.streams[0].height, 200, "clipped at the bottom of the 800px viewport");
 });
 
 it("a hanging site times out; others still captured", { skip, timeout: 60_000 }, async () => {

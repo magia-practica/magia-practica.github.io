@@ -12,7 +12,10 @@ import { join } from "node:path";
 
 const run = promisify(execFile);
 const VIEWPORT = { width: 1280, height: 800 };
-const SCALE = 2;
+const SCALE = 2; // stills and posters are sharp (deviceScaleFactor 2)…
+// …but Playwright's video ignores deviceScaleFactor: frames are always CSS pixels. Recording at
+// a larger size only pads the frame with grey, so the video is recorded and cropped at 1x.
+const VIDEO_SCALE = 1;
 const OUT_WIDTH = 960;
 
 const even = (n) => Math.floor(n / 2) * 2;
@@ -45,7 +48,7 @@ async function captureOne(browser, plan, { outDir, recordMs, settleMs, tmp }) {
     deviceScaleFactor: SCALE,
     colorScheme: "light",
     reducedMotion: "no-preference",
-    ...(plan.selector ? { recordVideo: { dir: tmp, size: { width: VIEWPORT.width * SCALE, height: VIEWPORT.height * SCALE } } } : {}),
+    ...(plan.selector ? { recordVideo: { dir: tmp, size: VIEWPORT } } : {}),
   });
   try {
     const t0 = Date.now();
@@ -60,12 +63,12 @@ async function captureOne(browser, plan, { outDir, recordMs, settleMs, tmp }) {
 
     const handle = await page.$(plan.selector);
     const box = handle && (await handle.boundingBox());
-    const crop = box && cropBox(box, VIEWPORT, SCALE);
+    const crop = box && cropBox(box, VIEWPORT, VIDEO_SCALE);
     if (!crop) {
       entry.error = `no element: ${plan.selector} ${handle ? "has no visible area" : "not found"}`;
       return entry;
     }
-    await page.screenshot({ path: join(media, `${plan.repo}.jpg`), type: "jpeg", quality: 80, clip: { x: crop.x / SCALE, y: crop.y / SCALE, width: crop.w / SCALE, height: crop.h / SCALE } });
+    await page.screenshot({ path: join(media, `${plan.repo}.jpg`), type: "jpeg", quality: 80, clip: { x: crop.x, y: crop.y, width: crop.w, height: crop.h } });
     await page.waitForTimeout(recordMs);
     const video = page.video();
     await context.close(); // flushes the webm
@@ -74,7 +77,7 @@ async function captureOne(browser, plan, { outDir, recordMs, settleMs, tmp }) {
     const mp4 = join(media, `${plan.repo}.mp4`);
     await ffmpeg([
       "-ss", ((tStart - t0) / 1000).toFixed(3), "-i", webm, "-t", (recordMs / 1000).toFixed(3),
-      "-vf", `crop=${crop.w}:${crop.h}:${crop.x}:${crop.y},scale=${OUT_WIDTH}:-2`, "-r", "30",
+      "-vf", `crop=${crop.w}:${crop.h}:${crop.x}:${crop.y},scale='min(${OUT_WIDTH},iw)':-2`, "-r", "30",
       "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "28", "-movflags", "+faststart", mp4,
     ]);
     return { video: `media/${plan.repo}.mp4`, poster: `media/${plan.repo}.jpg`, still: entry.still };

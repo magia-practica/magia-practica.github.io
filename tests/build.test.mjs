@@ -32,7 +32,9 @@ function stubFetch(over = {}) {
 }
 
 const out = () => mkdtemp(join(tmpdir(), "hub-"));
-const run = async (fetch) => { const outDir = await out(); return { outDir, result: await build({ fetch, token: "t", outDir, templatePath, now }) }; };
+const noCapture = async () => ({});
+const run = async (fetch, capture = noCapture) => { const outDir = await out(); return { outDir, result: await build({ fetch, token: "t", outDir, templatePath, now, capture }) }; };
+const neverCalled = async () => { throw new Error("capture must not run"); };
 const exists = (p) => access(p).then(() => true, () => false);
 const cardFor = (html, name) => [...html.matchAll(/<article class="tile[\s\S]*?<\/article>/g)].map((m) => m[0]).find((c) => c.includes(`>${name}</a>`));
 
@@ -70,14 +72,14 @@ test("release 404", async () => {
 
 test("api failure is fatal", async () => {
   const outDir = await out();
-  await assert.rejects(build({ fetch: stubFetch({ "api.github.com/orgs/": async () => res(503, {}) }), outDir, templatePath, now }), /503/);
+  await assert.rejects(build({ fetch: stubFetch({ "api.github.com/orgs/": async () => res(503, {}) }), outDir, templatePath, now, capture: neverCalled }), /503/);
   assert.equal(await exists(join(outDir, "index.html")), false);
 });
 
 test("zero apps is fatal", async () => {
   const outDir = await out();
   const onlyTaps = repos.filter((r) => r.name.startsWith("homebrew"));
-  await assert.rejects(build({ fetch: stubFetch({ "api.github.com/orgs/": async () => res(200, onlyTaps) }), outDir, templatePath, now }), /no apps/i);
+  await assert.rejects(build({ fetch: stubFetch({ "api.github.com/orgs/": async () => res(200, onlyTaps) }), outDir, templatePath, now, capture: neverCalled }), /no apps/i);
   assert.equal(await exists(join(outDir, "index.html")), false);
 });
 
@@ -85,4 +87,28 @@ test("site returning an HTML 404 page falls back to repo data", async () => {
   const fetch = stubFetch({ "github.io/nag/": async () => res(404, "<title>Page not found · GitHub Pages</title>", "text/html") });
   const { result } = await run(fetch);
   assert.equal(result.apps.find((a) => a.repo === "nag").name, "Nag");
+});
+
+test("v2: capture result reaches the page", async () => {
+  const capture = async () => ({ nag: { video: "media/nag.mp4", poster: "media/nag.jpg", still: "media/nag-still.jpg" } });
+  const { outDir } = await run(stubFetch(), capture);
+  const html = await readFile(join(outDir, "index.html"), "utf8");
+  assert.match(html, /<source src="media\/nag\.mp4"/);
+});
+
+test("v2: capture throwing doesn't fail the build", async () => {
+  const { outDir } = await run(stubFetch(), async () => { throw new Error("chromium exploded"); });
+  const html = await readFile(join(outDir, "index.html"), "utf8");
+  assert.equal([...html.matchAll(/<article class="tile/g)].length, 5);
+});
+
+test("v2: capture receives one plan per app with tagged selectors", async () => {
+  let got;
+  const capture = async (plans, opts) => { got = { plans, opts }; return {}; };
+  const fetch = stubFetch({ "github.io/shade/": async () => res(200, site("tagged"), "text/html") });
+  const { outDir } = await run(fetch, capture);
+  assert.equal(got.plans.length, 5);
+  assert.equal(got.opts.outDir, outDir);
+  assert.deepEqual(got.plans.find((p) => p.repo === "shade"), { repo: "shade", siteUrl: "https://magia-practica.github.io/shade/", selector: ".stage" });
+  assert.equal(got.plans.find((p) => p.repo === "nag").selector, null);
 });
