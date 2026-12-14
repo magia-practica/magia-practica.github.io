@@ -103,3 +103,16 @@ test("app icons beat og:image (og:image is often a large screenshot)", async () 
   const nag = await resolve(repo("nag"), site("nag"));
   assert.equal(nag.image, `${SITE_BASE}/nag/icon.png`);
 });
+
+test("final: unsafe or scheme-less homepage falls back or gets https", async () => {
+  assert.equal((await resolve(repo("x", { homepage: "javascript:alert(1)//" }), null)).siteUrl, `${SITE_BASE}/x/`);
+  assert.equal((await resolve(repo("x", { homepage: "example.com/app" }), null)).siteUrl, "https://example.com/app/");
+  assert.equal((await resolve(repo("x", { homepage: "ftp://example.com" }), null)).siteUrl, `${SITE_BASE}/x/`);
+});
+
+test("final: non-http(s) image URLs are dropped", async () => {
+  const app = await resolve(repo("x"), `<link rel="apple-touch-icon" href="javascript:alert(1)"><meta property="og:image" content="data:image/png;base64,AAAA">`);
+  assert.equal(app.image, null);
+  const next = await resolve(repo("x"), `<link rel="icon" href="javascript:x"><meta property="og:image" content="/ok.png">`);
+  assert.equal(next.image, `${SITE_BASE}/ok.png`);
+});

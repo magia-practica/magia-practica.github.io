@@ -26,9 +26,22 @@ export function monogramHue(name) {
   return h % 360;
 }
 
+const isWeb = (u) => u.protocol === "https:" || u.protocol === "http:";
+
+/** The app's site: its homepage if that is a usable http(s) URL, else its Pages path. */
 export function siteUrlFor(repo) {
-  const url = repo.homepage && repo.homepage.trim() ? repo.homepage.trim() : `${SITE_BASE}/${repo.name}/`;
-  return url.endsWith("/") ? url : `${url}/`;
+  const fallback = `${SITE_BASE}/${repo.name}/`;
+  const raw = repo.homepage?.trim();
+  if (!raw) return fallback;
+  let url;
+  try {
+    // "example.com/app" has no scheme; treat it as https rather than a relative link.
+    url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw) ? raw : `https://${raw}`);
+  } catch {
+    return fallback;
+  }
+  if (!isWeb(url)) return fallback;
+  return url.href.endsWith("/") ? url.href : `${url.href}/`;
 }
 
 async function probe(fetch, url) {
@@ -40,8 +53,14 @@ async function probe(fetch, url) {
   }
 }
 
+/** Resolves an image reference against the site; only http(s) results are kept. */
 const absolute = (value, base) => {
-  try { return new URL(value, base).href; } catch { return null; }
+  try {
+    const url = new URL(value, base);
+    return isWeb(url) ? url.href : null;
+  } catch {
+    return null;
+  }
 };
 
 /** @returns {Promise<App>} */

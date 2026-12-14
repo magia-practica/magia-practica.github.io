@@ -35,3 +35,13 @@ test("empty html -> all null", () => {
   assert.deepEqual(Object.keys(m).sort(), ["appleTouchIcon", "applicationName", "description", "icon", "ogDescription", "ogImage", "ogTitle", "title"]);
   assert.ok(Object.values(m).every((v) => v === null));
 });
+
+test("final: '>' inside a quoted attribute value", () => {
+  assert.equal(parseMeta(`<meta name="description" content="Fast -> easy">`).description, "Fast -> easy");
+});
+
+test("final: commented-out tags are ignored", () => {
+  const m = parseMeta(`<!-- <meta property="og:title" content="Old: x"> <title>Old</title> --><meta property="og:title" content="New: y"><title>New</title>`);
+  assert.equal(m.ogTitle, "New: y");
+  assert.equal(m.title, "New");
+});

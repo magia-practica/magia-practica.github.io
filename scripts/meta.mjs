@@ -43,14 +43,19 @@ const clean = (v) => {
   return s === "" ? null : s;
 };
 
-export function parseMeta(html) {
+// A tag up to its closing '>', skipping any '>' inside quoted attribute values.
+const tagRe = (name) => new RegExp(`<${name}\\b(?:[^>"']|"[^"]*"|'[^']*')*>`, "gi");
+
+export function parseMeta(input) {
+  // Commented-out tags must not win over live ones.
+  const html = input.replace(/<!--[\s\S]*?-->/g, "");
   const r = {
     applicationName: null, ogTitle: null, title: null, ogDescription: null,
     description: null, ogImage: null, appleTouchIcon: null, icon: null,
   };
   const first = (key, value) => { if (r[key] === null) r[key] = clean(value); };
 
-  for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
+  for (const [tag] of html.matchAll(tagRe("meta"))) {
     const a = attrs(tag);
     const key = (a.property ?? a.name ?? "").toLowerCase();
     if (a.content === undefined) continue;
@@ -60,7 +65,7 @@ export function parseMeta(html) {
     else if (key === "og:image") first("ogImage", a.content);
     else if (key === "description") first("description", a.content);
   }
-  for (const [tag] of html.matchAll(/<link\b[^>]*>/gi)) {
+  for (const [tag] of html.matchAll(tagRe("link"))) {
     const a = attrs(tag);
     if (!a.href) continue;
     const rels = (a.rel ?? "").toLowerCase().split(/\s+/);

@@ -80,3 +80,9 @@ test("zero apps is fatal", async () => {
   await assert.rejects(build({ fetch: stubFetch({ "api.github.com/orgs/": async () => res(200, onlyTaps) }), outDir, templatePath, now }), /no apps/i);
   assert.equal(await exists(join(outDir, "index.html")), false);
 });
+
+test("site returning an HTML 404 page falls back to repo data", async () => {
+  const fetch = stubFetch({ "github.io/nag/": async () => res(404, "<title>Page not found · GitHub Pages</title>", "text/html") });
+  const { result } = await run(fetch);
+  assert.equal(result.apps.find((a) => a.repo === "nag").name, "Nag");
+});
