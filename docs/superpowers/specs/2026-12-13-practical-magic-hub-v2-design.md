@@ -118,6 +118,9 @@ it out, and the user can add it in the Timber tags PR.
 
 ## Media chain (per app)
 
+*(Step 2's video recording is superseded by `2026-12-13-practical-magic-hub-html-heroes-design.md`:
+a selector hero is now shown live from a script-free copy of the site's page.)*
+
 0. No `pm:hero` tag → go straight to step 3, so every discovered app gets a
    real picture on day one with no work. *(Claude's call.)*
 1. `pm:hero` is a URL → use it. A video gets an `<img>` poster from step 4 or a

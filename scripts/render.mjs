@@ -29,8 +29,18 @@ function buttons(app) {
     : `<a class="btn s" href="${e(a.url)}">${e(a.label)}</a>`).join("");
 }
 
+/** A 1280×800 sandboxed frame of the app's own hero, clipped to its box. The script sets src. */
+function live(m) {
+  const n = (v) => Number(v) || 0;
+  const { x, y, width, height } = m.box;
+  return `<div class="live" style="--w:${n(width)};--h:${n(height)};--x:${n(x)};--y:${n(y)}">` +
+    `<img src="${e(m.poster)}" alt="" decoding="async">` +
+    `<iframe data-src="${e(m.html)}" sandbox="allow-same-origin" width="1280" height="800" title="" aria-hidden="true" tabindex="-1" inert></iframe></div>`;
+}
+
 function stage(app, i) {
   const m = app.media;
+  if (m.html && m.box) return live(m);
   if (m.video) {
     const poster = m.poster ? ` poster="${e(m.poster)}"` : "";
     return `<video muted playsinline loop preload="${i === 0 ? "metadata" : "none"}"${poster} aria-hidden="true"><source src="${e(m.video)}" type="video/mp4"></video>`;

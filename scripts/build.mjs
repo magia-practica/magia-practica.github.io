@@ -41,7 +41,7 @@ export async function build({ fetch, token, outDir, templatePath, now, capture =
     return resolveApp(repo, html, release, { fetch });
   })));
 
-  // Hero media: recorded videos and stills under outDir/media/. Never fatal.
+  // Hero media: live hero snapshots, posters and stills under outDir/media/. Never fatal.
   await mkdir(outDir, { recursive: true });
   let manifest = {};
   try {
@@ -76,7 +76,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       now: new Date(),
     });
     for (const a of apps) {
-      const pic = a.media.video ? "video" : a.media.image ? "image" : "monogram";
+      const pic = a.media.html ? "live" : a.media.video ? "video" : a.media.image ? "image" : "monogram";
       console.log(`${a.name.padEnd(14)} ${(a.version ?? "-").padEnd(9)} ${pic.padEnd(9)} ${a.price ?? "(no price)"}`);
     }
     console.log(`Built dist/index.html with ${apps.length} apps.`);
