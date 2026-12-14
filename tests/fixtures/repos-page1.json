@@ -1,0 +1,82 @@
+[
+  {
+    "name": "nodimargo-release",
+    "private": false,
+    "archived": false,
+    "has_pages": false,
+    "description": "Public release of NodiMargo - The Salesforce metadata intelligence tool.",
+    "homepage": null,
+    "topics": [],
+    "html_url": "https://github.com/magia-practica/nodimargo-release"
+  },
+  {
+    "name": "homebrew-tap",
+    "private": false,
+    "archived": false,
+    "has_pages": false,
+    "description": null,
+    "homepage": null,
+    "topics": [],
+    "html_url": "https://github.com/magia-practica/homebrew-tap"
+  },
+  {
+    "name": "vaire",
+    "private": false,
+    "archived": false,
+    "has_pages": true,
+    "description": "Writes one markdown file per meeting from Granola, Gemini, Yogurt and Claude Meetings notes, matched to your calendar.",
+    "homepage": null,
+    "topics": [],
+    "html_url": "https://github.com/magia-practica/vaire"
+  },
+  {
+    "name": "rollcall",
+    "private": false,
+    "archived": false,
+    "has_pages": true,
+    "description": "See, name and wake the devices on your network. Downloads and website.",
+    "homepage": "https://magia-practica.github.io/rollcall/",
+    "topics": [],
+    "html_url": "https://github.com/magia-practica/rollcall"
+  },
+  {
+    "name": "homebrew-rollcall",
+    "private": false,
+    "archived": false,
+    "has_pages": false,
+    "description": "Homebrew tap for Roll Call: brew install --cask magia-practica/rollcall/roll-call",
+    "homepage": "https://magia-practica.github.io/rollcall/",
+    "topics": [],
+    "html_url": "https://github.com/magia-practica/homebrew-rollcall"
+  },
+  {
+    "name": "shade",
+    "private": false,
+    "archived": false,
+    "has_pages": true,
+    "description": "Shade for macOS: downloads and updates",
+    "homepage": null,
+    "topics": [],
+    "html_url": "https://github.com/magia-practica/shade"
+  },
+  {
+    "name": "timber",
+    "private": false,
+    "archived": false,
+    "has_pages": true,
+    "description": "Timber for macOS: downloads and updates",
+    "homepage": "https://magia-practica.github.io/timber/",
+    "topics": [],
+    "html_url": "https://github.com/magia-practica/timber"
+  },
+  {
+    "name": "nag",
+    "private": false,
+    "archived": false,
+    "has_pages": true,
+    "description": "Nag for macOS: notifications that stay on screen. Downloads and website.",
+    "homepage": "https://magia-practica.github.io/nag/",
+    "topics": [],
+    "html_url": "https://github.com/magia-practica/nag"
+  }
+]
