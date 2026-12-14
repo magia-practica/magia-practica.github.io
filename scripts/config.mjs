@@ -5,3 +5,6 @@ export const ORG = "magia-practica";
 export const HUB_REPO = "magia-practica.github.io";
 export const TIMEOUT_MS = 10_000;
 export const PLATFORM_TOPICS = ["macos", "windows", "linux"];
+
+// Shown below the bento grid once homebrew-rollcall is merged into homebrew-tap.
+export const SHOW_TAP_BAND = false;

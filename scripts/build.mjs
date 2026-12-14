@@ -8,6 +8,7 @@ import { ORG, TIMEOUT_MS } from "./config.mjs";
 import { listOrgRepos, isApp, sortApps, githubHeaders } from "./discover.mjs";
 import { resolveApp, siteUrlFor } from "./resolve.mjs";
 import { renderPage } from "./render.mjs";
+import { attachMedia } from "./media.mjs";
 
 async function siteHtml(fetch, url) {
   try {
@@ -40,7 +41,7 @@ export async function build({ fetch, token, outDir, templatePath, now }) {
   })));
 
   const template = await readFile(templatePath, "utf8");
-  const page = renderPage(apps, template, { now });
+  const page = renderPage(apps.map((a) => attachMedia(a, undefined)), template, { now });
 
   // Everything rendered: only now touch the output directory.
   await mkdir(outDir, { recursive: true });

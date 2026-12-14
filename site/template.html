@@ -12,8 +12,7 @@
 <meta property="og:url" content="<!--BASE-->/">
 <link rel="canonical" href="<!--BASE-->/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14111f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#14111f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -25,90 +24,204 @@
   --ink:light-dark(#1f1a2e,#ece6f6);
   --soft:light-dark(#5d566b,#a79fb8);
   --line:light-dark(#e2d9c6,#2e2842);
-  --acc:light-dark(#5b3fa8,#c7b2ff);
+  --code:light-dark(#f1ebdd,#0d0b15);
   --gold:light-dark(#a8741a,#e6b85c);
-  --glow:light-dark(rgba(91,63,168,.10),rgba(199,178,255,.10));
+  --violet:light-dark(#5b3fa8,#c7b2ff);
   --serif:"Instrument Serif",Georgia,serif;
   --sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:hidden}
-body::before{content:"";position:fixed;inset:-20vh -20vw auto;height:70vh;pointer-events:none;
-  background:radial-gradient(closest-side,var(--glow),transparent);z-index:-1}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 @media (min-width:720px){.wrap{padding:0 32px}}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05}
+.price{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.02em;padding:6px 10px;border-radius:999px;white-space:nowrap;vertical-align:middle;
+  background:color-mix(in srgb,var(--a) 22%,var(--paper));color:color-mix(in srgb,var(--a) 55%,var(--ink))}
+.price.free{background:light-dark(#e6f4ea,#173323);color:light-dark(#1f6b38,#8fe0a9)}
+.btn{display:inline-block;font:600 14px/1 var(--sans);padding:12px 16px;border-radius:10px;text-decoration:none;white-space:nowrap;border:1px solid transparent}
+.btn.p{background:var(--a);color:var(--ai)}
+.btn.s{border-color:var(--line);color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
+.monogram{display:grid;place-items:center;width:100%;height:100%;font-family:var(--serif);font-size:clamp(64px,12vw,140px);color:#fff;
+  background:linear-gradient(140deg,hsl(var(--h) 55% 52%),hsl(calc(var(--h) + 40) 50% 30%))}
 
-header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:24px;letter-spacing:.01em}
-.mark svg{width:26px;height:26px;color:var(--gold)}
+/* ---- cinema hero: always dark ---- */
+.cinema{color-scheme:dark;--ink:#ece6f6;--soft:#a79fb8;--line:#3a3352;--paper:#1c1829;background:#14111f;color:var(--ink);padding:20px 0 26px;
+  background-image:radial-gradient(60% 50% at 50% 0%,rgba(199,178,255,.10),transparent)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:28px}
+.mark em{color:#c7b2ff}
+.mark svg{width:24px;height:24px;color:#e6b85c}
 .gh{font-size:14px;font-weight:500;color:var(--soft);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
-.gh:hover{color:var(--ink);border-color:var(--soft)}
+.slide{display:grid;gap:18px}
+.slide[hidden]{display:none}
+.slide.on{animation:in .5s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.stage{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;
+  background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--a) 45%,#1c1829),#0d0b15 75%)}
+@media (min-width:640px){.stage{aspect-ratio:16/7.5}}
+.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.who{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:4px 12px;min-width:0}
+.who h2{font-size:clamp(34px,5vw,46px)}
+.who h2 a{text-decoration:none}
+.who p{grid-column:1/-1;margin:0;color:var(--soft);font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.railbar{display:flex;align-items:flex-start;gap:10px;margin-top:20px}
+.rail{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.rail a{flex:1 0 88px;position:relative;padding:10px 6px 0;font-size:13px;font-weight:500;color:#8f87a3;text-decoration:none;white-space:nowrap}
+.rail a::before,.rail a::after{content:"";position:absolute;left:6px;top:0;height:3px;border-radius:2px}
+.rail a::before{right:6px;background:rgba(255,255,255,.15)}
+.rail a.on{color:#fff}
+.rail a.on::after{width:calc(100% - 12px);background:#fff}
+.js .rail a.on::after{width:0;animation:bar 6s linear forwards}
+.js .cinema.paused .rail a.on::after{animation-play-state:paused}
+@keyframes bar{to{width:calc(100% - 12px)}}
+.pause{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:none;place-items:center}
+.js .pause{display:grid}
+.pause svg{width:14px;height:14px}
+.pause .play,.pause[aria-pressed="true"] .bars{display:none}
+.pause[aria-pressed="true"] .play{display:block}
 
-.hero{padding:clamp(48px,10vw,112px) 0 clamp(40px,7vw,72px);max-width:760px}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,11vw,120px);line-height:.95;letter-spacing:-.02em;margin:0}
-h1 em{font-style:italic;color:var(--acc)}
-.lede{font-size:clamp(19px,2.4vw,23px);line-height:1.45;margin:26px 0 0;text-wrap:pretty}
-.latin{color:var(--soft);margin:14px 0 0;text-wrap:pretty}
+/* ---- intro ---- */
+.intro{padding:56px 0 8px;max-width:760px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.intro h1{font-size:clamp(44px,8vw,84px);line-height:.95;letter-spacing:-.015em}
+.intro h1 em{color:var(--violet)}
+.lede{font-size:clamp(18px,2.2vw,21px);margin:18px 0 0}
+.latin{color:var(--soft);margin:10px 0 0}
 .latin i{font-family:var(--serif);font-size:1.15em;color:var(--ink)}
 
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;padding-bottom:72px}
-.app{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--paper);border:1px solid var(--line);
-  border-radius:20px;padding:24px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.app:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 10px 30px -18px var(--acc)}
-.app .art{width:64px;height:64px;border-radius:15px;object-fit:cover;background:var(--line)}
-.monogram{display:grid;place-items:center;width:64px;height:64px;border-radius:15px;
-  font-family:var(--serif);font-size:38px;line-height:1;color:#fff;
-  background:linear-gradient(140deg,hsl(var(--h) 55% 52%),hsl(calc(var(--h) + 40) 50% 36%))}
-.app h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin:6px 0 0}
-.app h2 a{text-decoration:none}
-.app h2 a::after{content:"";position:absolute;inset:0;border-radius:20px}
-.app p{margin:0;color:var(--soft);text-wrap:pretty;flex:1}
-.platforms{font-size:13px;font-weight:500;color:var(--soft);letter-spacing:.02em}
-.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;
-  border-top:1px solid var(--line);padding-top:14px;font-size:14px}
-.version{color:var(--soft);font-variant-numeric:tabular-nums}
-.version b{color:var(--ink);font-weight:600}
-.links{display:flex;gap:14px}
-.links a{position:relative;z-index:1;font-weight:500;text-decoration:none;color:var(--acc)}
-.links a:hover{text-decoration:underline}
-.app h2 a:focus-visible,.links a:focus-visible,.gh:focus-visible,.mark:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+/* ---- bento ---- */
+.bento{display:grid;grid-template-columns:1fr;gap:16px;padding:36px 0 56px}
+@media (min-width:640px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){.bento{grid-template-columns:repeat(6,1fr)}.tile{grid-column:span 2}.tile.big{grid-column:span 3}}
+.tile{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-width:0}
+.tile:hover{border-color:color-mix(in srgb,var(--a) 60%,var(--line))}
+.tile .pic{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--a) 40%,#1c1829),#0d0b15 75%)}
+.tile .pic img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.tile .pic .monogram{font-size:72px}
+.tile .body{display:grid;gap:12px;padding:18px 20px 20px;align-content:start}
+.tile h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:30px}
+.tile h3 a{text-decoration:none}
+.tile h3 .price{margin-left:auto}
+.tile .icon{width:28px;height:28px;border-radius:7px}
+.tile p{margin:0;color:var(--soft);font-size:15px}
+.brew{display:flex;align-items:center;gap:8px;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;min-width:0}
+.brew code{flex:1;font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.copy{flex:none;font:600 12px var(--sans);padding:6px 10px;border-radius:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:none}
+.js .copy{display:inline-block}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink);font-weight:600}
 
-footer.bottom{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--soft);font-size:14px;
-  display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
-footer.bottom a{color:var(--soft)}
-@media (prefers-reduced-motion:reduce){.app{transition:none}.app:hover{transform:none}}
+.tapband{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:0 0 56px;padding:22px 24px;border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(110deg,color-mix(in srgb,var(--violet) 14%,var(--paper)),var(--paper))}
+.tapband h2{font-size:30px}.tapband p{margin:4px 0 0;color:var(--soft)}
+.tapband .brew{min-width:min(100%,320px)}
+
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+footer a{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.js .rail a.on::after{animation:none;width:calc(100% - 12px)}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="mark" href="./" aria-label="Practical Magic home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"/><path d="M19 17.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
-      Practical Magic
-    </a>
-    <a class="gh" href="https://github.com/magia-practica">GitHub ↗</a>
-  </header>
+<header class="cinema" aria-label="Featured apps">
+  <div class="wrap">
+    <div class="top">
+      <a class="mark" href="./" aria-label="Practical Magic home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"/><path d="M19 17.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+        <span>Practical <em>Magic</em></span>
+      </a>
+      <a class="gh" href="https://github.com/magia-practica">GitHub ↗</a>
+    </div>
+    <div class="slides" aria-live="off">
+<!--HERO-SLIDES-->
+    </div>
+    <div class="railbar">
+      <nav class="rail" aria-label="Apps"><!--HERO-RAIL--></nav>
+      <button type="button" class="pause" aria-pressed="false" aria-label="Pause the slideshow">
+        <svg class="bars" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+        <svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">Magia Practica</p>
-      <h1>Practical <em>Magic</em>.</h1>
-      <p class="lede">Small, well-made tools that do one thing and get out of your way.</p>
-      <p class="latin"><i>Magia practica</i> is Latin for practical magic: software that feels like a little trick and is built to work every day.</p>
-    </section>
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">Magia Practica</p>
+    <h1>Practical <em>Magic</em>.</h1>
+    <p class="lede">Small, well-made tools that do one thing and get out of your way.</p>
+    <p class="latin"><i>Magia practica</i> is Latin for practical magic: software that feels like a little trick and is built to work every day.</p>
+  </section>
 
-    <section class="apps" aria-label="Apps">
-<!--APPS-->
-    </section>
-  </main>
-
-  <footer class="bottom">
+  <section class="bento" aria-label="Everything we make">
+<!--TILES-->
+  </section>
+<!--TAPBAND-->
+  <footer>
     <span>© <!--YEAR--> Magia Practica · Practical Magic</span>
     <a href="https://github.com/magia-practica">github.com/magia-practica</a>
   </footer>
-</div>
+</main>
+
+<script>
+(() => {
+  document.documentElement.classList.add("js");
+  const cinema = document.querySelector(".cinema");
+  const slides = [...document.querySelectorAll("[data-slide]")];
+  const links = [...document.querySelectorAll(".rail a")];
+  const pause = document.querySelector(".pause");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, timer = null, paused = still, hovering = false;
+
+  const play = () => {
+    slides.forEach((s, j) => {
+      const v = s.querySelector("video");
+      if (!v) return;
+      if (j === i && !still) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+    });
+  };
+  const show = (n) => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, j) => { s.hidden = j !== i; s.classList.toggle("on", j === i); });
+    links.forEach((a, j) => {
+      a.classList.remove("on"); a.removeAttribute("aria-current");
+      if (j === i) { void a.offsetWidth; a.classList.add("on"); a.setAttribute("aria-current", "true"); }
+    });
+    play(); arm();
+  };
+  const arm = () => {
+    clearTimeout(timer);
+    const stop = paused || hovering;
+    cinema.classList.toggle("paused", stop);
+    if (!stop && slides.length > 1) timer = setTimeout(() => show(i + 1), 6000);
+  };
+
+  links.forEach((a, j) => a.addEventListener("click", (ev) => { ev.preventDefault(); show(j); }));
+  pause.setAttribute("aria-pressed", String(paused));
+  pause.addEventListener("click", () => {
+    paused = !paused;
+    pause.setAttribute("aria-pressed", String(paused));
+    pause.setAttribute("aria-label", paused ? "Play the slideshow" : "Pause the slideshow");
+    arm();
+  });
+  cinema.addEventListener("mouseenter", () => { hovering = true; arm(); });
+  cinema.addEventListener("mouseleave", () => { hovering = false; arm(); });
+  cinema.addEventListener("focusin", () => { hovering = true; arm(); });
+  cinema.addEventListener("focusout", (ev) => { if (!cinema.contains(ev.relatedTarget)) { hovering = false; arm(); } });
+
+  document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch { b.textContent = "Select ↑"; }
+    setTimeout(() => (b.textContent = "Copy"), 1600);
+  }));
+
+  play(); arm();
+})();
+</script>
 </body>
 </html>

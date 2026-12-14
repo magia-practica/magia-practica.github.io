@@ -34,13 +34,13 @@ function stubFetch(over = {}) {
 const out = () => mkdtemp(join(tmpdir(), "hub-"));
 const run = async (fetch) => { const outDir = await out(); return { outDir, result: await build({ fetch, token: "t", outDir, templatePath, now }) }; };
 const exists = (p) => access(p).then(() => true, () => false);
-const cardFor = (html, name) => [...html.matchAll(/<article class="app"[\s\S]*?<\/article>/g)].map((m) => m[0]).find((c) => c.includes(`>${name}</a></h2>`));
+const cardFor = (html, name) => [...html.matchAll(/<article class="tile[\s\S]*?<\/article>/g)].map((m) => m[0]).find((c) => c.includes(`>${name}</a>`));
 
 test("happy path", async () => {
   const { outDir, result } = await run(stubFetch());
   const html = await readFile(join(outDir, "index.html"), "utf8");
   assert.equal(result.apps.length, 5);
-  assert.equal([...html.matchAll(/<article class="app"/g)].length, 5);
+  assert.equal([...html.matchAll(/<article class="tile/g)].length, 5);
   assert.ok(await exists(join(outDir, ".nojekyll")));
   assert.ok(await exists(join(outDir, "favicon.svg")));
   assert.equal(await exists(join(outDir, "template.html")), false);
