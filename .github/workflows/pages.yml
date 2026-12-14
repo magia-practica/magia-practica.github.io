@@ -44,8 +44,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      # Hero capture: Chromium (Playwright) records each app's hero, ffmpeg cuts it to an mp4.
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      # Hero capture: Chromium (Playwright) saves each app's hero as a live, script-free page.
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run build

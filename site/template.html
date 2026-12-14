@@ -64,6 +64,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05}
   background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--a) 45%,#1c1829),#0d0b15 75%)}
 @media (min-width:640px){.stage{aspect-ratio:16/7.5}}
 .stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+/* Live hero: the app's own hero, in a 1280×800 sandboxed frame (so its media queries resolve as at
+   capture) clipped to the hero's box and scaled to fit. The script sets --s and the frame's src. */
+.live{position:absolute;inset:0;overflow:hidden}
+.js .live{inset:auto;left:50%;top:50%;width:calc(var(--w)*1px);height:calc(var(--h)*1px);
+  transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center}
+.live iframe{position:absolute;left:calc(var(--x)*-1px);top:calc(var(--y)*-1px);width:1280px;height:800px;border:0;display:none;pointer-events:none}
+.js .live iframe[data-ready]{display:block}
 .cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
 .who{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:4px 12px;min-width:0}
 .who h2{font-size:clamp(34px,5vw,46px)}
@@ -179,13 +186,38 @@ footer a{color:var(--soft)}
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let i = 0, timer = null, paused = still, hovering = false;
 
+  // Live heroes: a frame loads only when its slide is shown (never under reduced motion), and
+  // every frame but the running current one carries pm-paused, which freezes its animations.
+  const frameState = (f, run) => f.contentDocument?.documentElement?.classList.toggle("pm-paused", !run);
   const play = () => {
     slides.forEach((s, j) => {
+      const run = j === i && !still && !paused && !hovering;
+      const f = s.querySelector(".live iframe");
+      if (f) {
+        if (j === i && !still && !f.hasAttribute("src")) f.src = f.dataset.src;
+        frameState(f, run);
+      }
       const v = s.querySelector("video");
       if (!v) return;
       if (j === i && !still && !paused) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
     });
   };
+  slides.forEach((s, j) => {
+    const f = s.querySelector(".live iframe");
+    // Shown only once loaded (fonts and styles in, pause state applied); until then the poster shows.
+    if (f) f.addEventListener("load", () => {
+      frameState(f, j === i && !still && !paused && !hovering);
+      f.dataset.ready = "";
+    });
+  });
+  const fit = (stage) => {
+    const live = stage.querySelector(".live");
+    if (!live) return;
+    const w = Number(live.style.getPropertyValue("--w")) || 1, h = Number(live.style.getPropertyValue("--h")) || 1;
+    live.style.setProperty("--s", String(Math.min(stage.clientWidth / w, stage.clientHeight / h)));
+  };
+  const ro = new ResizeObserver((entries) => entries.forEach((en) => fit(en.target)));
+  document.querySelectorAll(".stage").forEach((st) => { fit(st); ro.observe(st); });
   const show = (n) => {
     i = (n + slides.length) % slides.length;
     slides.forEach((s, j) => { s.hidden = j !== i; s.classList.toggle("on", j === i); });
@@ -210,10 +242,10 @@ footer a{color:var(--soft)}
     pause.setAttribute("aria-label", paused ? "Play the slideshow" : "Pause the slideshow");
     play(); arm();
   });
-  cinema.addEventListener("mouseenter", () => { hovering = true; arm(); });
-  cinema.addEventListener("mouseleave", () => { hovering = false; arm(); });
-  cinema.addEventListener("focusin", () => { hovering = true; arm(); });
-  cinema.addEventListener("focusout", (ev) => { if (!cinema.contains(ev.relatedTarget)) { hovering = false; arm(); } });
+  cinema.addEventListener("mouseenter", () => { hovering = true; play(); arm(); });
+  cinema.addEventListener("mouseleave", () => { hovering = false; play(); arm(); });
+  cinema.addEventListener("focusin", () => { hovering = true; play(); arm(); });
+  cinema.addEventListener("focusout", (ev) => { if (!cinema.contains(ev.relatedTarget)) { hovering = false; play(); arm(); } });
 
   document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch { b.textContent = "Select ↑"; }

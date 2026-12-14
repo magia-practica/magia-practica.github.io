@@ -62,6 +62,40 @@ test("video slide", () => {
   for (const x of s) assert.doesNotMatch(x, /autoplay/);
 });
 
+test("live slide: sandboxed frame clipped to the hero box, poster behind", () => {
+  const media = { video: null, poster: "media/nag.jpg", image: "media/nag.jpg", html: "media/nag-hero.html", box: { x: 600, y: 100, width: 400, height: 300 } };
+  const [s] = slides(render([app({ media })]));
+  assert.match(s, /<div class="live" style="--w:400;--h:300;--x:600;--y:100"/);
+  assert.match(s, /<img [^>]*src="media\/nag\.jpg"/);
+  const frame = s.match(/<iframe [^>]*>/)?.[0];
+  assert.ok(frame, "has an iframe");
+  assert.match(frame, /data-src="media\/nag-hero\.html"/);
+  assert.match(frame, /sandbox="allow-same-origin"/);
+  assert.match(frame, /width="1280"/);
+  assert.match(frame, /height="800"/);
+  assert.match(frame, /aria-hidden="true"/);
+  assert.match(frame, /tabindex="-1"/);
+  assert.match(frame, /title=""/);
+  assert.match(frame, /\sinert[\s>]/, "inert: nothing inside the frame takes focus or clicks");
+  assert.doesNotMatch(frame, /\ssrc=/, "src is set by the script, never in markup");
+  assert.doesNotMatch(s, /allow-scripts|allow-top-navigation/);
+  assert.ok(s.indexOf("<img") < s.indexOf("<iframe"), "poster first, frame on top");
+});
+
+test("live slide box values are numbers only", () => {
+  const media = { video: null, poster: "p.jpg", image: "p.jpg", html: "h.html", box: { x: "1;color:red", y: 2, width: 3, height: "4" } };
+  const [s] = slides(render([app({ media })]));
+  assert.match(s, /style="--w:3;--h:4;--x:0;--y:2"/);
+  assert.doesNotMatch(s, /color:red/);
+});
+
+test("tiles never show live heroes: poster only", () => {
+  const media = { video: null, poster: "media/nag.jpg", image: "media/nag.jpg", html: "media/nag-hero.html", box: { x: 0, y: 0, width: 10, height: 10 } };
+  const [t] = tiles(render([app({ media })]));
+  assert.doesNotMatch(t, /<iframe/);
+  assert.match(t, /<img [^>]*src="media\/nag\.jpg"/);
+});
+
 test("image slide and monogram slide", () => {
   const [img] = slides(render([app({ media: { video: null, poster: null, image: "media/rc.jpg" } })]));
   assert.match(img, /<img [^>]*src="media\/rc\.jpg"[^>]*alt=""/);

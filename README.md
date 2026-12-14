@@ -33,17 +33,24 @@ plainer slide and tile.
 | `pm:brew` | `brew install --cask magia-practica/tap/shade` | Copyable install command on the tile |
 | `pm:platforms` | `macos windows linux` | Platform line (default: repo topics) |
 | `pm:accent` | `#b9560f` | The app's colour: glow, primary button, badge |
-| `pm:hero` | `.stage`, or `img/screenshot.jpg` | A CSS selector to record as a looping video, or an image/video to show |
+| `pm:hero` | `.stage`, or `img/screenshot.jpg` | A CSS selector to show live on the hub, or an image/video to show |
 
 Without `pm:hero`, the build takes a screenshot of the top of the site.
+
+**Live heroes.** For a selector, the build saves a copy of the site's page, with its own styles and
+the hero's own markup, everything else hidden and every script removed, as `media/<repo>-hero.html`.
+The hub shows it in a sandboxed frame (no scripts) at the page's 1280×800 size, clipped to the hero
+and scaled to fit, so the hero animates exactly as on the site. So a hero must work with CSS alone.
+Only the current slide's hero runs; pausing, hovering and reduced motion freeze it, and with reduced
+motion or without JavaScript the hub shows a still of the hero instead.
 
 The version and date come from the repo's latest GitHub release. Platforms come from the repo topics
 `macos`, `windows` and `linux`.
 
 ## Running it
 
-Requires Node 22 and `ffmpeg`. The only dependency is Playwright, used to
-record the app heroes.
+Requires Node 22. The only dependency is Playwright, used to
+capture the app heroes.
 
 ```sh
 npm ci && npm run capture:install            # Chromium for Playwright

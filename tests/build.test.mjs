@@ -90,10 +90,10 @@ test("site returning an HTML 404 page falls back to repo data", async () => {
 });
 
 test("v2: capture result reaches the page", async () => {
-  const capture = async () => ({ nag: { video: "media/nag.mp4", poster: "media/nag.jpg", still: "media/nag-still.jpg" } });
+  const capture = async () => ({ nag: { html: "media/nag-hero.html", box: { x: 600, y: 100, width: 400, height: 300 }, poster: "media/nag.jpg", still: "media/nag-still.jpg" } });
   const { outDir } = await run(stubFetch(), capture);
   const html = await readFile(join(outDir, "index.html"), "utf8");
-  assert.match(html, /<source src="media\/nag\.mp4"/);
+  assert.match(html, /<iframe data-src="media\/nag-hero\.html"/);
 });
 
 test("v2: capture throwing doesn't fail the build", async () => {
