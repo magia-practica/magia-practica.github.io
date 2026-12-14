@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical Magic · Magia Practica</title>
+<meta name="description" content="Practical Magic: small, well-made apps from Magia Practica. Tools that do one thing and get out of your way.">
+<meta name="application-name" content="Practical Magic">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Practical Magic">
+<meta property="og:description" content="Small, well-made apps from Magia Practica. Tools that do one thing and get out of your way.">
+<meta property="og:url" content="<!--BASE-->/">
+<link rel="canonical" href="<!--BASE-->/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14111f" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f4efe4,#14111f);
+  --paper:light-dark(#fffdf8,#1c1829);
+  --ink:light-dark(#1f1a2e,#ece6f6);
+  --soft:light-dark(#5d566b,#a79fb8);
+  --line:light-dark(#e2d9c6,#2e2842);
+  --acc:light-dark(#5b3fa8,#c7b2ff);
+  --gold:light-dark(#a8741a,#e6b85c);
+  --glow:light-dark(rgba(91,63,168,.10),rgba(199,178,255,.10));
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20vh -20vw auto;height:70vh;pointer-events:none;
+  background:radial-gradient(closest-side,var(--glow),transparent);z-index:-1}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 32px}}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:24px;letter-spacing:.01em}
+.mark svg{width:26px;height:26px;color:var(--gold)}
+.gh{font-size:14px;font-weight:500;color:var(--soft);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.gh:hover{color:var(--ink);border-color:var(--soft)}
+
+.hero{padding:clamp(48px,10vw,112px) 0 clamp(40px,7vw,72px);max-width:760px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,11vw,120px);line-height:.95;letter-spacing:-.02em;margin:0}
+h1 em{font-style:italic;color:var(--acc)}
+.lede{font-size:clamp(19px,2.4vw,23px);line-height:1.45;margin:26px 0 0;text-wrap:pretty}
+.latin{color:var(--soft);margin:14px 0 0;text-wrap:pretty}
+.latin i{font-family:var(--serif);font-size:1.15em;color:var(--ink)}
+
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;padding-bottom:72px}
+.app{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--paper);border:1px solid var(--line);
+  border-radius:20px;padding:24px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.app:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 10px 30px -18px var(--acc)}
+.app .art{width:64px;height:64px;border-radius:15px;object-fit:cover;background:var(--line)}
+.monogram{display:grid;place-items:center;width:64px;height:64px;border-radius:15px;
+  font-family:var(--serif);font-size:38px;line-height:1;color:#fff;
+  background:linear-gradient(140deg,hsl(var(--h) 55% 52%),hsl(calc(var(--h) + 40) 50% 36%))}
+.app h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin:6px 0 0}
+.app h2 a{text-decoration:none}
+.app h2 a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.app p{margin:0;color:var(--soft);text-wrap:pretty;flex:1}
+.platforms{font-size:13px;font-weight:500;color:var(--soft);letter-spacing:.02em}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;
+  border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+.version{color:var(--soft);font-variant-numeric:tabular-nums}
+.version b{color:var(--ink);font-weight:600}
+.links{display:flex;gap:14px}
+.links a{position:relative;z-index:1;font-weight:500;text-decoration:none;color:var(--acc)}
+.links a:hover{text-decoration:underline}
+.app h2 a:focus-visible,.links a:focus-visible,.gh:focus-visible,.mark:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+footer.bottom{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--soft);font-size:14px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+footer.bottom a{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.app{transition:none}.app:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="./" aria-label="Practical Magic home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"/><path d="M19 17.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+      Practical Magic
+    </a>
+    <a class="gh" href="https://github.com/magia-practica">GitHub ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Magia Practica</p>
+      <h1>Practical <em>Magic</em>.</h1>
+      <p class="lede">Small, well-made tools that do one thing and get out of your way.</p>
+      <p class="latin"><i>Magia practica</i> is Latin for practical magic: software that feels like a little trick and is built to work every day.</p>
+    </section>
+
+    <section class="apps" aria-label="Apps">
+<!--APPS-->
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <span>© <!--YEAR--> Magia Practica · Practical Magic</span>
+    <a href="https://github.com/magia-practica">github.com/magia-practica</a>
+  </footer>
+</div>
+</body>
+</html>
